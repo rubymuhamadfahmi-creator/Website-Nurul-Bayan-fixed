@@ -3,12 +3,37 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Admin — Rumah Pendidikan Nurul Bayan</title>
-  <link rel="icon" href="/favicon.ico" />
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <title>Admin - Nurul Bayan</title>
+  <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
+  <script>
+    // Mengaktifkan mode uji coba lokal tanpa login
+    if (window.CMS) {
+      CMS.init({
+        config: {
+          backend: {
+            name: 'test-repo' // Mode uji coba, tidak butuh login
+          },
+          media_folder: "img/berita",
+          public_folder: "/img/berita",
+          collections: [
+            {
+              name: "berita",
+              label: "Berita",
+              folder: "konten/berita",
+              create: true,
+              fields: [
+                { label: "ID", name: "id", widget: "string" },
+                { label: "Judul", name: "judul", widget: "string" },
+                { label: "Tanggal", name: "tanggal", widget: "datetime" },
+                { label: "Isi", name: "body", widget: "markdown" }
+              ]
+            }
+          ]
+        }
+      });
+    }
+  </script>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.1.0/dist/decap-cms.js"></script>
 </body>
 </html>
