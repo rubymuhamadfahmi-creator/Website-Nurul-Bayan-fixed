@@ -1,1 +1,1 @@
- 
+Taruh foto utama & foto tambahan berita di folder ini (lebar 1200 px cukup). Nama file: huruf kecil tanpa spasi. Gunakan admin.html agar nama file dibuat otomatis.
