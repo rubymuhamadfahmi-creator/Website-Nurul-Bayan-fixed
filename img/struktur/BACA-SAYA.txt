@@ -1,1 +1,1 @@
- 
+Taruh foto pengurus di folder ini (persegi, 400 x 400 px cukup), lalu ganti alamat gambar di struktur.html (cari img/placeholder.png).
