@@ -1,1 +1,1 @@
- 
+Taruh foto kegiatan galeri di folder ini (lebar 1200 px cukup). Nama file: huruf kecil tanpa spasi. Gunakan admin.html (tab Galeri) agar nama file dibuat otomatis.
