@@ -1,1 +1,1 @@
-
+Taruh file PDF artikel di folder ini (nama huruf kecil tanpa spasi), lalu isi  pdf:"artikel-pdf/nama-file.pdf"  di js/artikel.js.
