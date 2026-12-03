@@ -1,1 +1,1 @@
-
+Taruh video kegiatan (MP4, sebaiknya di bawah 20 MB) di folder ini. Untuk video panjang, lebih baik pakai tautan YouTube di js/galeri.js.
