@@ -78,6 +78,7 @@ collections:
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { label: "Keterangan", name: "caption", widget: "string", required: false }
       - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/rqa", public_folder: "/img/galeri/rqa" }
+      - { label: "File Video .mp4 (maks 25 MB; video panjang pakai link YouTube)", name: "video", widget: "file", required: false, media_folder: "/video", public_folder: "/video" }
       - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
 
   - name: "galeri-tqa"
@@ -97,6 +98,7 @@ collections:
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { label: "Keterangan", name: "caption", widget: "string", required: false }
       - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tqa", public_folder: "/img/galeri/tqa" }
+      - { label: "File Video .mp4 (maks 25 MB; video panjang pakai link YouTube)", name: "video", widget: "file", required: false, media_folder: "/video", public_folder: "/video" }
       - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
 
   - name: "galeri-tmq"
@@ -116,6 +118,7 @@ collections:
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { label: "Keterangan", name: "caption", widget: "string", required: false }
       - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tmq", public_folder: "/img/galeri/tmq" }
+      - { label: "File Video .mp4 (maks 25 MB; video panjang pakai link YouTube)", name: "video", widget: "file", required: false, media_folder: "/video", public_folder: "/video" }
       - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
 
   - name: "galeri-tpq"
@@ -135,6 +138,7 @@ collections:
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { label: "Keterangan", name: "caption", widget: "string", required: false }
       - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tpq", public_folder: "/img/galeri/tpq" }
+      - { label: "File Video .mp4 (maks 25 MB; video panjang pakai link YouTube)", name: "video", widget: "file", required: false, media_folder: "/video", public_folder: "/video" }
       - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
 
   - name: "galeri-umum"
@@ -154,4 +158,5 @@ collections:
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { label: "Keterangan", name: "caption", widget: "string", required: false }
       - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/umum", public_folder: "/img/galeri/umum" }
+      - { label: "File Video .mp4 (maks 25 MB; video panjang pakai link YouTube)", name: "video", widget: "file", required: false, media_folder: "/video", public_folder: "/video" }
       - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
