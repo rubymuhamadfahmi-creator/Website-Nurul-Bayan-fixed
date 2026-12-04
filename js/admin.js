@@ -1,62 +1,100 @@
-/* Pembuat kode Berita & Galeri (Artikel memakai js/pdf-teks.js). Hanya MEMBUAT KODE di layar — tidak mengubah website. */
-(function(){
-var d=document,$=function(i){return d.getElementById(i)},K=window.NBI_KONTEN||{},A=window.NBI_ART;
-var tzOffset = new Date().getTimezoneOffset() * 60000;
-var today = new Date(Date.now() - tzOffset).toISOString().slice(0,10); // Perbaikan: gunakan waktu lokal
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Pembuat Berita</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #F7FAFC; padding: 20px; color: #12202E; }
+.container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+h1 { color: #073B66; margin-top: 0; }
+label { display: block; margin-top: 15px; font-weight: 700; font-size: 14px; }
+input, textarea { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #C5D5E3; border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 15px; }
+textarea { height: 200px; resize: vertical; }
+button { margin-top: 20px; padding: 12px 24px; background: #0B6FB8; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.2s; }
+button:hover { background: #073B66; }
+.output-box { margin-top: 30px; background: #f0f4f8; padding: 15px; border-radius: 8px; border: 1px solid #d0dce6; }
+textarea.code { font-family: monospace; font-size: 13px; height: 250px; background: #fff; }
+.preview-img { max-width: 100%; height: auto; border-radius: 8px; margin-top: 10px; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Buat Berita Baru</h1>
+  <p style="color: #4A5B6B; font-size: 14px; margin-bottom: 20px;">Isi form di bawah ini, lalu salin kode yang muncul ke dalam file <b>js/berita.js</b> di GitHub.</p>
+  
+  <label>1. Judul Berita</label>
+  <input type="text" id="judul" oninput="generateCode()" placeholder="Contoh: Wisuda Santri TQA 2026">
+  
+  <label>2. Tanggal</label>
+  <input type="date" id="tanggal" onchange="generateCode()">
+  
+  <label>3. Kategori</label>
+  <select id="kategori" onchange="generateCode()" style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #C5D5E3; border-radius: 8px;">
+    <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+    <option value="Prestasi">Prestasi</option>
+    <option value="Akademik">Akademik</option>
+    <option value="Info Pendidikan">Info Pendidikan</option>
+    <option value="Profil Lembaga">Profil Lembaga</option>
+  </select>
+  
+  <label>4. Nama File Gambar (Taruh foto di folder img/berita/)</label>
+  <input type="text" id="gambar" oninput="generateCode()" placeholder="Contoh: wisuda-1.jpg">
+  
+  <label>5. Ringkasan (1-2 kalimat)</label>
+  <input type="text" id="ringkasan" oninput="generateCode()">
+  
+  <label>6. Isi Berita (Pisahkan paragraf dengan 1 baris kosong)</label>
+  <textarea id="isi" oninput="generateCode()"></textarea>
+  
+  <div class="output-box">
+    <h3 style="margin-top: 0; color: #073B66;">Kode Siap Tempel:</h3>
+    <textarea id="output" class="code" readonly></textarea>
+    <button onclick="copyCode()" style="margin-top: 10px;">Salin Kode ke Clipboard</button>
+  </div>
+</div>
 
-function opt(sel,list){list.forEach(function(c){var o=d.createElement('option');o.textContent=c;sel.appendChild(o)})}
-opt($('b-kat'),K.kategoriBerita||[]);opt($('g-kat'),K.kategoriGaleri||[]);$('b-tgl').value=$('g-tgl').value=today;
-d.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){d.querySelectorAll('.tabs button').forEach(function(x){x.className=x===b?'on':''});
- d.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.getAttribute('data-pane')!==b.getAttribute('data-t')})}});
-function ext(f){var m=/\.(\w+)$/.exec(f.name);return m?m[1].toLowerCase().replace('jpeg','jpg'):'jpg'}
-function tpl(s){return String(s).replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${')}
-function dl(f,name){var a=d.createElement('a');a.href=URL.createObjectURL(f);a.download=name;d.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)}
-function dlAll(list){list.forEach(function(x,i){setTimeout(function(){dl(x.f,x.n)},i*500)})}
-function flist(ul,list,dir){ul.textContent='';list.forEach(function(x){var li=d.createElement('li');li.textContent=x.n+'  ←  '+x.f.name;ul.appendChild(li)})}
-function copy(btn,ta){ta.select();var ok=function(){var t=btn.textContent;btn.textContent='Tersalin ✓';setTimeout(function(){btn.textContent=t},1800)};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok,function(){d.execCommand('copy');ok()});else{d.execCommand('copy');ok()}}
-function q(s){return JSON.stringify(s)}
+<script>
+// Set tanggal hari ini secara otomatis
+document.getElementById('tanggal').valueAsDate = new Date();
 
-/* BERITA */
-var bTouched=false,bFiles=[];
-$('b-judul').oninput=function(){if(!bTouched)$('b-id').value=A.slug(this.value)};
-$('b-id').oninput=function(){bTouched=true;this.value=A.slug(this.value)};
-$('b-files').onchange=function(){bFiles=[].slice.call(this.files);mkB()};
-function bNames(){var id=A.slug($('b-id').value||$('b-judul').value);return bFiles.map(function(f,i){return {f:f,n:id+'-'+(i+1)+'.'+ext(f)}})}
-function mkB(){flist($('b-fl'),bNames())}
-$('b-judul').addEventListener('input',mkB);$('b-id').addEventListener('input',mkB);
-$('b-prev').onclick=function(){$('b-pv').hidden=false;A.renderBody($('b-pvb'),$('b-isi').value)};
-$('b-make').onclick=function(){var e=$('b-err');e.hidden=true;var j=$('b-judul').value.trim(),isi=$('b-isi').value.trim();
- if(!j){e.textContent='Judul wajib diisi.';e.hidden=false;return}
- var id=A.slug($('b-id').value||j),fs=bNames().map(function(x){return 'img/berita/'+x.n}),L=[' {','  id:'+q(id)+',','  judul:'+q(j)+',','  tanggal:'+q($('b-tgl').value)+',','  kategori:'+q($('b-kat').value)+','];
- if($('b-ring').value.trim())L.push('  ringkasan:'+q($('b-ring').value.trim())+',');
- if(fs[0])L.push('  gambar:'+q(fs[0])+',');if(fs.length>1)L.push('  foto:'+JSON.stringify(fs.slice(1))+',');
- L.push(isi?'  isi:`'+tpl(isi.replace(/\r/g,''))+'`':'  isi:""',' },','');
- $('b-out').value=L.join('\n');$('b-res').hidden=false;$('b-dl').hidden=!fs.length;$('b-res').scrollIntoView({behavior:'smooth'})};
-$('b-copy').onclick=function(){copy(this,$('b-out'))};$('b-dl').onclick=function(){dlAll(bNames())};
+function generateCode() {
+  var judul = document.getElementById('judul').value.trim();
+  var tanggal = document.getElementById('tanggal').value;
+  var kategori = document.getElementById('kategori').value;
+  var gambar = document.getElementById('gambar').value.trim();
+  var ringkasan = document.getElementById('ringkasan').value.trim();
+  var isi = document.getElementById('isi').value.trim();
+  
+  if (!judul) {
+    document.getElementById('output').value = "Silakan isi Judul Berita terlebih dahulu...";
+    return;
+  }
 
-/* GALERI */
-var gFiles=[];
-$('g-files').onchange=function(){gFiles=[].slice.call(this.files);mkG()};
-function gNames(){var k=A.slug($('g-kat').value),t=$('g-tgl').value||today,cnt={};return gFiles.map(function(f){var v=/^video/.test(f.type)||/\.(mp4|webm)$/i.test(f.name),n=(cnt[v]=(cnt[v]||0)+1);
- return {f:f,v:v,n:k+'-'+t+'-'+n+'.'+ext(f)}})}
-function mkG(){flist($('g-fl'),gNames())}
-$('g-kat').onchange=$('g-tgl').oninput=mkG;
-$('g-make').onclick=function(){var e=$('g-err');e.hidden=true;var cap=$('g-cap').value.trim(),link=$('g-link').value.trim(),kat=$('g-kat').value,t=$('g-tgl').value,L=[];
- 
- // Perbaikan: Validasi URL menggunakan new URL()
- if(link) {
-   try {
-     var urlObj = new URL(link);
-     if(urlObj.protocol !== 'https:' && urlObj.protocol !== 'http:') throw new Error();
-   } catch(err) {
-     e.textContent='Tautan video harus berupa URL yang valid (contoh: https://youtube.com/...)'; e.hidden=false; return;
-   }
- }
- 
- gNames().forEach(function(x){L.push(' {kat:'+q(kat)+', '+(x.v?'video:'+q('video/'+x.n):'foto:'+q('img/galeri/'+x.n))+(cap?', caption:'+q(cap):'')+', tanggal:'+q(t)+'},')});
- if(link)L.push(' {kat:'+q(kat)+', link:'+q(link)+(cap?', caption:'+q(cap):'')+', tanggal:'+q(t)+'},');
- if(!L.length){e.textContent='Pilih foto/video atau isi tautan video terlebih dahulu.';e.hidden=false;return}
- $('g-out').value=L.join('\n')+'\n';$('g-res').hidden=false;$('g-dl').hidden=!gFiles.length;$('g-res').scrollIntoView({behavior:'smooth'})};
-$('g-copy').onclick=function(){copy(this,$('g-out'))};$('g-dl').onclick=function(){dlAll(gNames())};
-})();
+  // Membuat ID otomatis dari judul
+  var id = judul.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+  
+  var code = " {\n" +
+    "  id: \"" + id + "\",\n" +
+    "  judul: \"" + judul + "\",\n" +
+    "  tanggal: \"" + tanggal + "\",\n" +
+    "  kategori: \"" + kategori + "\",\n" +
+    "  ringkasan: \"" + ringkasan + "\",\n" +
+    "  gambar: \"" + (gambar ? "img/berita/" + gambar : "") + "\",\n" +
+    "  isi: `" + isi + "`\n" +
+    " },";
+    
+  document.getElementById('output').value = code;
+}
+
+function copyCode() {
+  var copyText = document.getElementById("output");
+  copyText.select();
+  copyText.setSelectionRange(0, 99999);
+  document.execCommand("copy");
+  alert("Kode berhasil disalin!\n\nLangkah selanjutnya:\n1. Buka GitHub Anda.\n2. Buka file js/berita.js\n3. Tempel kode tersebut di paling atas (tepat setelah tanda [).\n4. Simpan (Commit changes).");
+}
+</script>
+</body>
+</html>
