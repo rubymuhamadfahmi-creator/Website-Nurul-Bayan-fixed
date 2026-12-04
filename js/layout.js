@@ -73,7 +73,7 @@ if(P==='beranda'){
  function play(){try{var a=new Audio('audio/salam.mp4'),p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
  function remember(){try{sessionStorage.setItem('nb_salam','1')}catch(e){}}
  function salam(){sal.innerHTML=entered?'<button class="salam-btn" type="button" aria-label="Putar ulang salam" data-s="play">'+SVG(IC.spk)+'</button>':
-  '<div role="dialog" aria-modal="true" aria-label="Selamat datang" style="position:fixed;left:0;right:0;top:0;bottom:0;z-index:65;background:#073B66;display:flex;align-items:center;justify-content:center;padding:130px 24px 24px;box-sizing:border-box;overflow:auto"><div style="max-width:460px;width:100%;text-align:center;color:#fff">'+
+  '<div role="dialog" aria-modal="true" aria-label="Selamat datang" style="position:fixed;left:0;right:0;top:0;bottom:0;z-index:65;background:#073B66;display:flex;align-items:center;justify-content:center;padding:160px 24px 24px;box-sizing:border-box;overflow:auto"><div style="max-width:460px;width:100%;text-align:center;color:#fff">'+
   '<img src="img/logo.png" alt="Logo Yayasan '+esc(K.nama)+'" style="width:140px;height:140px;object-fit:contain"><p lang="ar" dir="rtl" style="margin:12px 0 4px;font-family:\'Amiri\',serif;font-size:38px;line-height:1.5;color:#F6B21A">السلام عليكم ورحمة الله وبركاته</p>'+
   '<h1 style="margin:0 0 10px;font-size:clamp(26px,6vw,34px);line-height:1.2;font-weight:800">Assalamu\'alaikum</h1><p style="margin:0 0 28px;font-size:17px;color:#DCEBF7">Selamat datang di '+esc(K.nama)+', '+esc(K.lokasi)+'</p>'+
   '<button type="button" data-s="in" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 40px;border:0;border-radius:14px;background:#F6B21A;color:#12202E;font-family:inherit;font-size:18px;font-weight:800;cursor:pointer">'+SVG(IC.spk.split('<path d="M18')[0],24,2.2)+'Masuk</button>'+
@@ -81,6 +81,9 @@ if(P==='beranda'){
  sal.addEventListener('click',function(e){var t=e.target.closest('[data-s]');if(!t)return;var s=t.getAttribute('data-s');
   if(s==='play'){play();return}if(s==='in')play();remember();entered=true;salam()});
  salam();
+ /* beri jarak otomatis di bawah banner + header agar logo sambutan tidak tertutup */
+ function fit(){var dlg=sal.querySelector('[role=dialog]'),hd=d.querySelector('.hdr');if(dlg&&hd)dlg.style.paddingTop=(hd.offsetTop+hd.offsetHeight+20)+'px'}
+ fit();addEventListener('resize',fit);addEventListener('load',fit);
  function dismiss(){if(entered)return;remember();entered=true;salam()}
  d.addEventListener('keydown',function(e){if(e.key==='Escape')dismiss()});
  d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.hdr a'))dismiss()});
