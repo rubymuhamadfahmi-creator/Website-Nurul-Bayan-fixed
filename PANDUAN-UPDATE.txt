@@ -1,57 +1,120 @@
 PANDUAN UPDATE WEBSITE — RUMAH PENDIDIKAN NURUL BAYAN
 =====================================================
-Website ini statis: cukup edit file di folder js/, taruh foto di folder img/, lalu unggah ulang
-(Netlify / hosting biasa). Buka lewat server lokal untuk mencoba:  python3 -m http.server
+
+HOSTING: GITHUB PAGES (gratis, tanpa kartu)
+  Alamat website:  https://rubymuhamadfahmi-creator.github.io/Website-Nurul-Bayan-fixed/
+  Setiap ada perubahan di GitHub (cabang main), file .github/workflows/pages.yml otomatis menjalankan
+  build-konten.js lalu menerbitkan website (±1–2 menit). Lihat prosesnya di GitHub → tab "Actions".
+
+SYARAT SEKALI SAJA
+  1. GitHub → repository → Settings → Pages → Build and deployment → Source: pilih "GitHub Actions".
+  2. Pastikan folder tersembunyi .github (berisi workflows/pages.yml) ikut terunggah ke repository.
+  3. Tab Actions → pastikan workflow "Terbitkan website" berhasil (centang hijau).
+
+CARA 1 — PANEL ADMIN  (alamat-website/admin/)
+  Login dengan akun GitHub yang punya akses ke repository → tambah Berita / Artikel / Galeri → Publish.
+  Setiap Publish = satu commit ke GitHub, lalu website terbit otomatis.
+  CATATAN: login GitHub di panel admin memerlukan pengaturan OAuth atau token; jika layar login meminta token,
+  buat "fine-grained personal access token" di GitHub (Settings → Developer settings) dengan izin Contents: Read and write
+  khusus repository ini. Jika login tidak bisa, pakai CARA 2 — LEWAT GITHUB LANGSUNG (selalu bisa, tanpa panel admin)
+  Aturan umum: (1) unggah file foto/video/PDF ke foldernya, (2) buat satu file .md di folder konten, (3) Commit.
+  Tunggu 1–2 menit sampai tab Actions hijau, lalu segarkan website. Nama file: huruf kecil, tanpa spasi.
+
+  BERITA (foto kegiatan)
+    Foto  : repository → folder img/berita → Add file → Upload files → Commit.
+    Teks  : folder konten/berita → Add file → Create new file → nama: judul-berita.md, isi:
+            ---
+            judul: Wisuda Santri TQA 2026
+            tanggal: 2026-12-04
+            kategori: Kegiatan Sekolah
+            ringkasan: Satu atau dua kalimat ringkasan.
+            gambar: img/berita/wisuda-1.jpg
+            ---
+            Isi berita di sini. Pisahkan paragraf dengan satu baris kosong.
+    Kategori: Akademik | Info Pendidikan | Kegiatan Sekolah | Prestasi | Profil Lembaga
+
+  FOTO GALERI (pilih folder sesuai kategori: rqa, tqa, tmq, tpq, umum)
+    Foto  : folder img/galeri/tqa → Upload files.
+    Teks  : folder konten/galeri-tqa → Create new file → nama: 2026-12-04-1.md, isi:
+            ---
+            kat: TQA
+            tanggal: 2026-12-04
+            caption: Lomba hafalan
+            foto: img/galeri/tqa/lomba-1.jpg
+            ---
+    Nilai kat: RQA (TK IT) | TQA | TMQ | TPQ | Kegiatan Umum   (harus sama persis dengan folder kategorinya)
+
+  VIDEO GALERI
+    Video panjang (disarankan): unggah ke YouTube, lalu file .md di folder galeri kategori:
+            ---
+            kat: TQA
+            tanggal: 2026-12-04
+            caption: Wisuda tahfidz
+            link: https://youtu.be/xxxxxxxxxxx
+            ---
+    Video pendek (.mp4, di bawah 25 MB karena batas unggah web GitHub): unggah ke folder video/, lalu:
+            ---
+            kat: TQA
+            tanggal: 2026-12-04
+            caption: Setoran hafalan
+            video: video/setoran-1.mp4
+            ---
+
+  ARTIKEL
+    Artikel teks : folder konten/artikel → Create new file → nama: judul-artikel.md, isi:
+            ---
+            judul: Adab Pembaca Al-Qur'an
+            tanggal: 2026-12-04
+            penulis: Nama Penulis
+            kategori: Adab
+            ringkasan: Satu kalimat ringkasan.
+            gambar: img/artikel/adab-1.jpg
+            ---
+            Isi artikel. Paragraf dipisah satu baris kosong. ## Subjudul, - butir, > kutipan, **tebal**.
+    Artikel PDF  : unggah PDF ke folder artikel-pdf/ (dan gambar sampul ke img/artikel/), lalu di file .md
+                   tambahkan baris  pdf: artikel-pdf/nama-file.pdf  (isi artikel boleh dikosongkan).
+
+A. BERITA / KEGIATAN
+   Admin → Berita → New Berita. Isi judul, tanggal, kategori, ringkasan, gambar utama, foto tambahan, isi → Publish.
+   Muncul di beranda (3 terbaru) dan halaman Berita.
+
+B. ARTIKEL
+   Admin → Artikel → New. Tulis isi langsung ATAU unggah file PDF (kolom "File PDF"). Menu "Artikel" muncul otomatis.
+   Format isi: paragraf dipisah 1 baris kosong; ## Subjudul; - butir; > kutipan; **tebal**; *miring*.
+
+C. FOTO / VIDEO GALERI (pilih menu sesuai kategori = foto otomatis masuk folder tujuan)
+   Menu di admin:                    foto tersimpan di:
+     Galeri · RQA (TK IT)            img/galeri/rqa
+     Galeri · TQA                    img/galeri/tqa
+     Galeri · TMQ                    img/galeri/tmq
+     Galeri · TPQ                    img/galeri/tpq
+     Galeri · Kegiatan Umum          img/galeri/umum
+   Pilih menu kategori → New → isi Tanggal, Keterangan, unggah Foto (atau isi tautan video) → Publish.
+   Satu entri = satu foto. Untuk banyak foto, buat beberapa entri. Foto terbaru tampil di beranda (4 foto).
+
+D. MENGHAPUS / MENGUBAH
+   Admin → pilih koleksi → klik entri → ubah atau Delete → Publish.
+
+E. HAL YANG TIDAK LEWAT ADMIN (edit file lalu commit ke GitHub)
+   js/konten.js  → kontak panitia, banner SPMB, tanya-jawab SPMB, foto/video SPMB per jenjang, email.
+   spmb.html     → biaya/persyaratan tiap jenjang.
+   JANGAN edit js/berita.js, js/artikel.js, js/galeri.js — dibuat otomatis oleh build-konten.js dari folder konten/.
 
 STRUKTUR FILE
-  index.html  berita.html  artikel.html  galeri.html  spmb.html  struktur.html   → halaman
-  admin.html                    → alat pembuat kode (Berita, Artikel, Galeri)
-  js/konten.js                  → pengaturan umum: kontak panitia, banner SPMB, tanya-jawab SPMB, foto/video SPMB
-  js/berita.js                  → DAFTAR BERITA
-  js/artikel.js                 → DAFTAR ARTIKEL
-  js/galeri.js                  → DAFTAR FOTO & VIDEO KEGIATAN
-  js/layout.js, js/render.js    → mesin tampilan (tidak perlu diedit)
-  css/style.css                 → gaya tampilan
-  img/berita  img/artikel  img/galeri  img/struktur  video  artikel-pdf  → tempat file
-  audio/salam.mp4               → suara salam pembuka beranda
+  index.html berita.html artikel.html galeri.html spmb.html struktur.html  → halaman
+  admin/index.html + admin/config.yml  → panel admin (Decap CMS), dibuka lewat alamat-website/admin/
+  konten/berita | artikel | galeri-rqa/tqa/tmq/tpq/umum → data yang dibuat panel admin (file .md)
+  build-konten.js                      → mengubah konten/*.md menjadi js/*.js saat build Netlify
+  js/layout.js, js/render.js           → mesin tampilan (tidak perlu diedit)
+  css/style.css                        → gaya     img/ video/ artikel-pdf/ audio/ → file media
 
-A. MENAMBAH BERITA + FOTO KEGIATAN
-   1. Buka  alamat-website/admin.html  → tab Berita.
-   2. Isi judul, kategori, tanggal, ringkasan, pilih foto (foto pertama = foto utama), tulis isi.
-   3. Tekan "Buat kode" → "Salin kode" → tempel di js/berita.js tepat setelah tanda [
-   4. Tekan "Unduh foto" → simpan hasilnya ke folder img/berita/
-   5. Unggah ulang website. Berita muncul di beranda (3 terbaru), halaman Berita, dan bisa dibagikan ke WhatsApp.
+MENCOBA DI KOMPUTER SENDIRI
+  node build-konten.js     lalu     python3 -m http.server     (buka http://localhost:8000)
+  (login admin hanya berfungsi di alamat Netlify, bukan di localhost)
 
-B. MENAMBAH ARTIKEL  (sama seperti website update artikel)
-   admin.html → tab Artikel → tulis teks ATAU unggah PDF → Buat kode → tempel di js/artikel.js.
-   PDF taruh di artikel-pdf/, gambar sampul di img/artikel/. Menu "Artikel" otomatis muncul bila ada artikel.
-   Format teks: paragraf dipisah 1 baris kosong; ## Subjudul; - butir; > kutipan; **tebal**; *miring*.
-   Paragraf berbahasa Arab otomatis tampil kanan-ke-kiri.
-
-C. MENAMBAH FOTO / VIDEO GALERI
-   admin.html → tab Galeri → pilih kategori + foto/video → Buat kode → tempel di js/galeri.js,
-   lalu "Unduh file" dan simpan ke img/galeri/ (foto) atau video/ (video).
-   Video panjang: pakai tautan YouTube/Instagram (isi kolom tautan).
-   Foto terbaru otomatis tampil juga di bagian Galeri beranda (4 foto).
-
-D. FOTO & VIDEO PER JENJANG DI HALAMAN SPMB
-   js/konten.js → fotoJenjang (3 foto per jenjang) dan videoJenjang (tautan video).
-
-E. MENGGANTI KONTAK PANITIA, BANNER SPMB, TANYA-JAWAB SPMB, EMAIL
-   js/konten.js (satu tempat; otomatis berubah di semua halaman dan menu HP).
-   Isi/biaya/persyaratan SPMB tiap jenjang ada langsung di spmb.html.
-
-F. MENGHAPUS / MENGUBAH BERITA, ARTIKEL, ATAU FOTO
-   Buka file datanya (js/berita.js, artikel.js, galeri.js), hapus atau ubah blok { ... }, simpan, unggah ulang.
-
-CATATAN
-- Selama js/berita.js dan js/galeri.js masih kosong, tampil kartu contoh seperti desain awal.
-- admin.html tidak ikut dicari Google dan hanya membuat kode (tidak mengubah website).
-- Ikon SPMB di menu bawah (HP) sekarang berupa topi toga.
-
-CATATAN PERBAIKAN (Des 2026)
-- Menu desktop: layar sambutan di beranda tidak lagi menutupi menu. Header kini menempel di atas (sticky),
-  menu tetap bisa diklik saat sambutan tampil; klik menu / tekan Esc menutup sambutan. Menu "Struktur" ditambahkan.
-- Admin → Artikel: kini bisa memilih foto sampul dari perangkat; tombol "Unduh gambar sampul" menyimpan dengan nama otomatis
-  ke folder img/artikel/.
-- Artikel teks langsung: contoh "14 Adab Pembaca Al-Qur'an" ada di js/artikel.js (tanpa PDF).
+CATATAN PERBAIKAN (4 Des 2026)
+- Dua sistem update yang saling menimpa disatukan menjadi satu (panel admin).
+- Foto dari panel admin sebelumnya tidak tampil karena alamat berawalan "/" ditolak; sudah diperbaiki.
+- build-konten.js tidak lagi mengosongkan js/*.js bila folder konten/ masih kosong.
+- Galeri tidak lagi gagal disimpan bila keterangan kosong. Kolom PDF ditambahkan di Artikel.
+- Skrip yang hilang (js/loader.js) dihapus dari index.html; Netlify Identity dipasang agar undangan admin bisa diproses.
