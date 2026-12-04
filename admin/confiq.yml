@@ -1,0 +1,157 @@
+# Pengaturan panel admin (Decap CMS) — Rumah Pendidikan Nurul Bayan
+# Buka: alamat-website/admin/  (login memakai akun GitHub)
+backend:
+  name: github
+  repo: rubymuhamadfahmi-creator/Website-Nurul-Bayan-fixed
+  branch: main
+
+locale: id
+publish_mode: simple
+
+media_folder: "img/berita"
+public_folder: "/img/berita"
+
+collections:
+  # ---------------------------------------------------------------- BERITA
+  - name: "berita"
+    label: "Berita"
+    label_singular: "Berita"
+    description: "Berita & kegiatan. Muncul di beranda (3 terbaru) dan halaman Berita."
+    folder: "konten/berita"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "judul"
+    summary: "{{tanggal}} — {{judul}}"
+    sortable_fields: ["tanggal", "judul"]
+    fields:
+      - { label: "Judul", name: "judul", widget: "string" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Kategori", name: "kategori", widget: "select", options: ["Akademik", "Info Pendidikan", "Kegiatan Sekolah", "Prestasi", "Profil Lembaga"], default: "Kegiatan Sekolah" }
+      - { label: "Ringkasan (1–2 kalimat)", name: "ringkasan", widget: "string", required: false }
+      - { label: "Gambar Utama", name: "gambar", widget: "image", required: false, media_folder: "/img/berita", public_folder: "/img/berita" }
+      - { label: "Foto Tambahan", name: "foto", widget: "list", required: false, field: { label: "Foto", name: "foto", widget: "image", media_folder: "/img/berita", public_folder: "/img/berita" } }
+      - { label: "Isi Berita", name: "body", widget: "markdown", buttons: ["bold", "italic", "heading-two", "quote", "bulleted-list", "numbered-list"], editor_components: [] }
+
+  # --------------------------------------------------------------- ARTIKEL
+  - name: "artikel"
+    label: "Artikel"
+    label_singular: "Artikel"
+    description: "Artikel (teks langsung atau PDF)."
+    folder: "konten/artikel"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "judul"
+    summary: "{{tanggal}} — {{judul}}"
+    sortable_fields: ["tanggal", "judul"]
+    fields:
+      - { label: "Judul", name: "judul", widget: "string" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Penulis", name: "penulis", widget: "string", required: false }
+      - { label: "Kategori", name: "kategori", widget: "string", required: false }
+      - { label: "Ringkasan", name: "ringkasan", widget: "string", required: false }
+      - { label: "Gambar Sampul", name: "gambar", widget: "image", required: false, media_folder: "/img/artikel", public_folder: "/img/artikel" }
+      - { label: "File PDF (opsional)", name: "pdf", widget: "file", required: false, media_folder: "/artikel-pdf", public_folder: "/artikel-pdf" }
+      - { label: "Isi Artikel (boleh kosong jika memakai PDF)", name: "body", widget: "markdown", required: false, buttons: ["bold", "italic", "heading-two", "quote", "bulleted-list", "numbered-list"], editor_components: [] }
+
+  # ---------------------------------------------------------------- GALERI
+  # Satu menu per kategori. Foto yang diunggah otomatis masuk ke folder kategorinya:
+  #   RQA → img/galeri/rqa   TQA → img/galeri/tqa   TMQ → img/galeri/tmq
+  #   TPQ → img/galeri/tpq   Kegiatan Umum → img/galeri/umum
+  - name: "galeri-rqa"
+    label: "Galeri · RQA (TK IT)"
+    label_singular: "Foto/Video RQA (TK IT)"
+    description: "Foto/video RQA (TK IT). Satu entri = satu foto atau satu tautan video. Foto tersimpan di img/galeri/rqa."
+    folder: "konten/galeri-rqa"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "kat"
+    summary: "{{tanggal}} — {{caption}}"
+    sortable_fields: ["tanggal"]
+    fields:
+      - { label: "Kategori", name: "kat", widget: "hidden", default: "RQA (TK IT)" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Keterangan", name: "caption", widget: "string", required: false }
+      - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/rqa", public_folder: "/img/galeri/rqa" }
+      - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
+
+  - name: "galeri-tqa"
+    label: "Galeri · TQA"
+    label_singular: "Foto/Video TQA"
+    description: "Foto/video TQA. Satu entri = satu foto atau satu tautan video. Foto tersimpan di img/galeri/tqa."
+    folder: "konten/galeri-tqa"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "kat"
+    summary: "{{tanggal}} — {{caption}}"
+    sortable_fields: ["tanggal"]
+    fields:
+      - { label: "Kategori", name: "kat", widget: "hidden", default: "TQA" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Keterangan", name: "caption", widget: "string", required: false }
+      - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tqa", public_folder: "/img/galeri/tqa" }
+      - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
+
+  - name: "galeri-tmq"
+    label: "Galeri · TMQ"
+    label_singular: "Foto/Video TMQ"
+    description: "Foto/video TMQ. Satu entri = satu foto atau satu tautan video. Foto tersimpan di img/galeri/tmq."
+    folder: "konten/galeri-tmq"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "kat"
+    summary: "{{tanggal}} — {{caption}}"
+    sortable_fields: ["tanggal"]
+    fields:
+      - { label: "Kategori", name: "kat", widget: "hidden", default: "TMQ" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Keterangan", name: "caption", widget: "string", required: false }
+      - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tmq", public_folder: "/img/galeri/tmq" }
+      - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
+
+  - name: "galeri-tpq"
+    label: "Galeri · TPQ"
+    label_singular: "Foto/Video TPQ"
+    description: "Foto/video TPQ. Satu entri = satu foto atau satu tautan video. Foto tersimpan di img/galeri/tpq."
+    folder: "konten/galeri-tpq"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "kat"
+    summary: "{{tanggal}} — {{caption}}"
+    sortable_fields: ["tanggal"]
+    fields:
+      - { label: "Kategori", name: "kat", widget: "hidden", default: "TPQ" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Keterangan", name: "caption", widget: "string", required: false }
+      - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/tpq", public_folder: "/img/galeri/tpq" }
+      - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
+
+  - name: "galeri-umum"
+    label: "Galeri · Kegiatan Umum"
+    label_singular: "Foto/Video Kegiatan Umum"
+    description: "Foto/video Kegiatan Umum. Satu entri = satu foto atau satu tautan video. Foto tersimpan di img/galeri/umum."
+    folder: "konten/galeri-umum"
+    extension: "md"
+    format: "frontmatter"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: "kat"
+    summary: "{{tanggal}} — {{caption}}"
+    sortable_fields: ["tanggal"]
+    fields:
+      - { label: "Kategori", name: "kat", widget: "hidden", default: "Kegiatan Umum" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
+      - { label: "Keterangan", name: "caption", widget: "string", required: false }
+      - { label: "Foto", name: "foto", widget: "image", required: false, media_folder: "/img/galeri/umum", public_folder: "/img/galeri/umum" }
+      - { label: "Link Video YouTube/Instagram (isi jika bukan foto)", name: "link", widget: "string", required: false }
