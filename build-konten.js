@@ -1,142 +1,132 @@
-/* build-konten.js — Dijalankan otomatis oleh Netlify saat build.
-   Mengubah konten/*.md → js/berita.js, js/artikel.js, js/galeri.js
-   TIDAK perlu dijalankan manual oleh pengguna. */
+/* build-konten.js — dijalankan otomatis oleh Netlify saat build (lihat netlify.toml).
+   Mengubah konten/*.md (dibuat lewat /admin/) → js/berita.js, js/artikel.js, js/galeri.js
+   Tidak perlu dijalankan manual. Tanpa dependensi luar. */
 const fs = require("fs");
 const path = require("path");
-
 const ROOT = __dirname;
+
+/* "konten/galeri*" → semua folder galeri (galeri-rqa, galeri-tqa, ...) */
+function bacaGaleri() {
+  const base = path.join(ROOT, "konten");
+  if (!fs.existsSync(base)) return [];
+  return fs.readdirSync(base).filter(n => /^galeri/.test(n) && fs.statSync(path.join(base, n)).isDirectory())
+    .sort().reduce((a, n) => a.concat(bacaFile("konten/" + n)), []);
+}
 
 function bacaFile(folder) {
   const dir = path.join(ROOT, folder);
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir)
     .filter(f => /\.md$/i.test(f))
-    .map(f => {
-      const raw = fs.readFileSync(path.join(dir, f), "utf8");
-      return { nama: f, isi: raw };
-    });
+    .sort()
+    .map(f => ({ nama: f, isi: fs.readFileSync(path.join(dir, f), "utf8").replace(/^﻿/, "") }));
+}
+
+/* Nilai YAML sederhana: "teks", 'teks', true/false, angka, teks biasa */
+function nilai(s) {
+  s = String(s).trim();
+  if (s.charAt(0) === '"' && s.charAt(s.length - 1) === '"' && s.length >= 2) {
+    try { return JSON.parse(s); } catch (e) { return s.slice(1, -1).replace(/\\"/g, '"'); }
+  }
+  if (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'" && s.length >= 2) {
+    return s.slice(1, -1).replace(/''/g, "'");
+  }
+  if (s === "true") return true;
+  if (s === "false") return false;
+  if (s === "null" || s === "~") return "";
+  return s;
 }
 
 function parseFrontmatter(raw) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
-  if (!m) return { data: {}, body: raw };
-  const yaml = m[1], body = m[2], data = {};
-  let curKey = null;
-  yaml.split(/\r?\n/).forEach(line => {
-    const listItem = /^\s*-\s+(.*)$/.exec(line);
-    if (listItem && curKey) {
-      if (!Array.isArray(data[curKey])) data[curKey] = [];
-      data[curKey].push(kutip(listItem[1]));
-      return;
+  if (!m) return { data: {}, body: raw.trim() };
+  const lines = m[1].split(/\r?\n/), data = {};
+  for (let i = 0; i < lines.length; i++) {
+    const kv = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(lines[i]);
+    if (!kv) continue;
+    const key = kv[1], val = kv[2].trim();
+    if (/^[|>][+-]?$/.test(val)) {                       // blok teks (| atau >)
+      const buf = [];
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === "")) buf.push(lines[++i].replace(/^\s{1,4}/, ""));
+      data[key] = val.charAt(0) === ">" ? buf.join(" ").replace(/\s+/g, " ").trim() : buf.join("\n").trim();
+    } else if (val === "") {                              // daftar "- item" atau kosong
+      const arr = [];
+      while (i + 1 < lines.length && /^\s*-\s+/.test(lines[i + 1])) arr.push(nilai(lines[++i].replace(/^\s*-\s+/, "")));
+      data[key] = arr.length ? arr : "";
+    } else if (val === "[]") {
+      data[key] = [];
+    } else if (val.charAt(0) === "[" && val.charAt(val.length - 1) === "]") {
+      try { data[key] = JSON.parse(val); } catch (e) { data[key] = val.slice(1, -1).split(",").map(nilai).filter(Boolean); }
+    } else {
+      data[key] = nilai(val);
     }
-    const kv = /^([A-Za-z0-9_]+):\s*(.*)$/.exec(line);
-    if (kv) {
-      curKey = kv[1];
-      const val = kv[2].trim();
-      if (val === "") data[curKey] = "";
-      else if (val === "true" || val === "false") data[curKey] = val === "true";
-      else if (val === "[]") data[curKey] = [];
-      else data[curKey] = kutip(val);
-    }
-  });
-  return { data, body: body.trim() };
-}
-
-function kutip(s) {
-  s = String(s).trim();
-  if ((s.charAt(0) === '"' && s.charAt(s.length - 1) === '"') ||
-      (s.charAt(0) === "'" && s.charAt(s.length - 1) === "'")) {
-    s = s.slice(1, -1);
   }
-  return s;
+  return { data, body: m[2].trim() };
 }
 
-function q(s) {
-  return JSON.stringify(s == null ? "" : s);
+const q = s => JSON.stringify(s == null ? "" : String(s));
+const jalan = s => { s = String(s || "").trim(); return s && !/^(https?:)?\/\//i.test(s) ? s.replace(/^\/+/, "") : s; }; // /img/x.jpg → img/x.jpg
+const tgl = s => String(s || "").slice(0, 10);
+const bersihkanTeks = s => String(s || "").replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
+
+function tulis(file, header, varName, items, label) {
+  const out = header + "\nwindow." + varName + "=[" + (items.length ? "\n" + items.join("\n") : "") + "];\n";
+  fs.writeFileSync(path.join(ROOT, file), out, "utf8");
+  console.log(file + " ditulis: " + items.length + " " + label);
 }
 
-function bersihkanTeks(s) {
-  return String(s || "").replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
-}
+/* Jika konten/ belum berisi apa pun, JANGAN menimpa file js lama (mencegah data hilang). */
+function adaKonten(folder) { return bacaFile(folder).length > 0; }
 
-// ---------- BERITA ----------
 function buildBerita() {
+  if (!adaKonten("konten/berita")) return console.log("konten/berita kosong → js/berita.js dibiarkan");
   const items = bacaFile("konten/berita").map(f => {
-    const p = parseFrontmatter(f.isi);
-    if (!p.data.judul) return null;
-    const d = p.data;
-    const id = d.id || f.nama.replace(/\.md$/i, "");
-    const L = [" {", "  id:" + q(id) + ",", "  judul:" + q(d.judul) + ","];
-    if (d.tanggal) L.push("  tanggal:" + q(d.tanggal) + ",");
+    const p = parseFrontmatter(f.isi), d = p.data;
+    if (!d.judul) return null;
+    const L = [" {", "  id:" + q(d.id || f.nama.replace(/\.md$/i, "")) + ",", "  judul:" + q(d.judul) + ","];
+    if (d.tanggal) L.push("  tanggal:" + q(tgl(d.tanggal)) + ",");
     if (d.kategori) L.push("  kategori:" + q(d.kategori) + ",");
     if (d.ringkasan) L.push("  ringkasan:" + q(d.ringkasan) + ",");
-    if (d.gambar) L.push("  gambar:" + q(d.gambar) + ",");
-    if (Array.isArray(d.foto) && d.foto.length) L.push("  foto:" + JSON.stringify(d.foto) + ",");
-    if (p.body) L.push("  isi:`" + bersihkanTeks(p.body) + "`");
-    else L.push('  isi:""');
-    L.push(" },", "");
+    if (d.gambar) L.push("  gambar:" + q(jalan(d.gambar)) + ",");
+    if (Array.isArray(d.foto) && d.foto.length) L.push("  foto:" + JSON.stringify(d.foto.map(jalan)) + ",");
+    L.push(p.body ? "  isi:`" + bersihkanTeks(p.body) + "`" : '  isi:""', " },", "");
     return L.join("\n");
   }).filter(Boolean);
-
-  const out =
-    "/* Berita — dihasilkan otomatis oleh build-konten.js. JANGAN diedit manual. */\n" +
-    "window.NBI_BERITA=[" +
-    (items.length ? "\n" + items.join("\n") : "") +
-    "];\n";
-  fs.writeFileSync(path.join(ROOT, "js/berita.js"), out, "utf8");
-  console.log("js/berita.js ditulis: " + items.length + " berita");
+  tulis("js/berita.js", "/* Berita — dihasilkan otomatis oleh build-konten.js dari konten/berita/*.md. JANGAN diedit manual; gunakan /admin/. */", "NBI_BERITA", items, "berita");
 }
 
-// ---------- ARTIKEL ----------
 function buildArtikel() {
+  if (!adaKonten("konten/artikel")) return console.log("konten/artikel kosong → js/artikel.js dibiarkan");
   const items = bacaFile("konten/artikel").map(f => {
-    const p = parseFrontmatter(f.isi);
-    if (!p.data.judul) return null;
-    const d = p.data;
-    const id = d.id || f.nama.replace(/\.md$/i, "");
-    const L = [" {", "  id:" + q(id) + ",", "  judul:" + q(d.judul) + ","];
-    if (d.tanggal) L.push("  tanggal:" + q(d.tanggal) + ",");
+    const p = parseFrontmatter(f.isi), d = p.data;
+    if (!d.judul) return null;
+    const L = [" {", "  id:" + q(d.id || f.nama.replace(/\.md$/i, "")) + ",", "  judul:" + q(d.judul) + ","];
+    if (d.tanggal) L.push("  tanggal:" + q(tgl(d.tanggal)) + ",");
     if (d.penulis) L.push("  penulis:" + q(d.penulis) + ",");
     if (d.kategori) L.push("  kategori:" + q(d.kategori) + ",");
     if (d.ringkasan) L.push("  ringkasan:" + q(d.ringkasan) + ",");
-    if (d.gambar) L.push("  gambar:" + q(d.gambar) + ",");
-    if (d.pdf) L.push("  pdf:" + q(d.pdf) + ",");
-    if (p.body) L.push("  isi:`" + bersihkanTeks(p.body) + "`");
-    else L.push('  isi:""');
-    L.push(" },", "");
+    if (d.gambar) L.push("  gambar:" + q(jalan(d.gambar)) + ",");
+    if (d.pdf) L.push("  pdf:" + q(jalan(d.pdf)) + ",");
+    L.push(p.body ? "  isi:`" + bersihkanTeks(p.body) + "`" : '  isi:""', " },", "");
     return L.join("\n");
   }).filter(Boolean);
-
-  const out =
-    "/* Artikel — dihasilkan otomatis oleh build-konten.js. JANGAN diedit manual. */\n" +
-    "window.NBI_ARTIKEL=[" +
-    (items.length ? "\n" + items.join("\n") : "") +
-    "];\n";
-  fs.writeFileSync(path.join(ROOT, "js/artikel.js"), out, "utf8");
-  console.log("js/artikel.js ditulis: " + items.length + " artikel");
+  tulis("js/artikel.js", "/* Artikel — dihasilkan otomatis oleh build-konten.js dari konten/artikel/*.md. JANGAN diedit manual; gunakan /admin/. */", "NBI_ARTIKEL", items, "artikel");
 }
 
-// ---------- GALERI ----------
 function buildGaleri() {
-  const items = bacaFile("konten/galeri").map(f => {
-    const p = parseFrontmatter(f.isi);
-    const d = p.data;
-    const L = [" {kat:" + q(d.kat || "") + ", "];
-    if (d.foto) L.push("foto:" + q(d.foto) + ", ");
-    if (d.link) L.push("link:" + q(d.link) + ", ");
-    if (d.caption) L.push("caption:" + q(d.caption) + ", ");
-    if (d.tanggal) L.push("tanggal:" + q(d.tanggal) + ", ");
-    L.push("},");
-    return L.join("");
-  }).filter(s => s.indexOf("foto:") >= 0 || s.indexOf("link:") >= 0);
-
-  const out =
-    "/* Galeri — dihasilkan otomatis oleh build-konten.js. JANGAN diedit manual. */\n" +
-    "window.NBI_GALERI=[" +
-    (items.length ? "\n" + items.join("\n") : "") +
-    "];\n";
-  fs.writeFileSync(path.join(ROOT, "js/galeri.js"), out, "utf8");
-  console.log("js/galeri.js ditulis: " + items.length + " item");
+  if (!bacaGaleri().length) return console.log("konten/galeri-* kosong → js/galeri.js dibiarkan");
+  const items = bacaGaleri().map(f => {
+    const d = parseFrontmatter(f.isi).data;
+    if (!d.foto && !d.link && !d.video) return null;
+    const P = ["kat:" + q(d.kat || "Kegiatan Umum")];
+    if (d.foto) P.push("foto:" + q(jalan(d.foto)));
+    if (d.video) P.push("video:" + q(jalan(d.video)));
+    if (d.link) P.push("link:" + q(d.link));
+    if (d.caption) P.push("caption:" + q(d.caption));
+    if (d.tanggal) P.push("tanggal:" + q(tgl(d.tanggal)));
+    return " {" + P.join(", ") + "},";
+  }).filter(Boolean);
+  tulis("js/galeri.js", "/* Galeri — dihasilkan otomatis oleh build-konten.js dari folder konten/galeri-... JANGAN diedit manual; gunakan /admin/. */", "NBI_GALERI", items, "item");
 }
 
 buildBerita();
