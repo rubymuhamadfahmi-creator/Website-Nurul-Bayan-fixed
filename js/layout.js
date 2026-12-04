@@ -81,7 +81,6 @@ if(P==='beranda'){
  sal.addEventListener('click',function(e){var t=e.target.closest('[data-s]');if(!t)return;var s=t.getAttribute('data-s');
   if(s==='play'){play();return}if(s==='in')play();remember();entered=true;salam()});
  salam();
- /* beri jarak otomatis di bawah banner + header agar logo sambutan tidak tertutup */
  function fit(){var dlg=sal.querySelector('[role=dialog]'),hd=d.querySelector('.hdr');if(dlg&&hd)dlg.style.paddingTop=(hd.offsetTop+hd.offsetHeight+20)+'px'}
  fit();addEventListener('resize',fit);addEventListener('load',fit);
  function dismiss(){if(entered)return;remember();entered=true;salam()}
