@@ -88,3 +88,19 @@ if(P==='beranda'){
  d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.hdr a'))dismiss()});
 }
 })();
+/* URL bersih: tanpa .html dan tanpa index (hanya di domain yrpnurulbayan.my.id) */
+(function(){
+if(!/(^|\.)yrpnurulbayan\.my\.id$/.test(location.hostname))return;
+function clean(u){
+ if(!u||/^([a-z][a-z0-9+.\-]*:|\/|#)/i.test(u))return u;
+ var m=u.match(/^(?:\.\/)?([a-z0-9_\-]+)\.html(?=$|[?#])(.*)$/i);
+ if(!m)return u;
+ return (m[1].toLowerCase()==='index'?'./':m[1])+m[2];
+}
+function fix(){var l=document.querySelectorAll('a[href]');for(var i=0;i<l.length;i++){var v=l[i].getAttribute('href'),n=clean(v);if(n!==v)l[i].setAttribute('href',n)}}
+fix();
+var t=0;try{new MutationObserver(function(){if(t)return;t=requestAnimationFrame(function(){t=0;fix()})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+var p=location.pathname,np=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');
+if(np!==p){try{history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}
+try{var c=document.querySelector('link[rel="canonical"]')||document.head.appendChild(document.createElement('link'));c.rel='canonical';c.href='https://yrpnurulbayan.my.id'+np}catch(e){}
+})();
