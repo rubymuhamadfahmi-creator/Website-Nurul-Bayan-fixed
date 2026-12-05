@@ -122,3 +122,6 @@ html{scroll-behavior:smooth}
 @media (max-width:820px){.pdfbox iframe{display:none}}
 @media print{.banner,.hdr,.side,.ftr,.dock-nav,.dock-chat,.dock-spacer,.bar,.share,.hero,.pdfbox{display:none!important}}
 .rd .kt{margin:0 0 6px;font-size:13px;font-weight:700;color:#0B6FB8}
+/* Laci menu harus di atas header */
+.ovl{z-index:9998}
+.drawer{z-index:9999}
