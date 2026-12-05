@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /admin/index.html
 Disallow: /admin/config.yml
+Sitemap: https://yrpnurulbayan.my.id/sitemap.xml
