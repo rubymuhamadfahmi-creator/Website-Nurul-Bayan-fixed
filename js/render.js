@@ -95,15 +95,36 @@ function pageArtikel(){
 /* GALERI */
 function pageGaleri(){
  var cats=['Semua'].concat(K.kategoriGaleri||[]);GAL.forEach(function(g){if(g.kat&&cats.indexOf(g.kat)<0)cats.push(g.kat)});
- var cur='Semua',ch=$('chips'),fo=$('fotos'),vi=$('videos');
- function paint(){chips(ch,cats,cur,null,function(c){cur=c;paint()});fo.textContent='';vi.textContent='';
-  var sel=GAL.filter(function(g){return cur==='Semua'||g.kat===cur}),ph=sel.filter(function(g){return g.foto&&safeUrl(g.foto)}),vd=sel.filter(function(g){return g.video&&safeUrl(g.video)||g.link&&/^https:\/\//.test(g.link)}),pc=cats.slice(1).filter(function(c){return cur==='Semua'||c===cur});
-  (ph.length?ph:pc.map(function(c){return {kat:c,foto:PH,caption:'[Foto akan tampil di sini]'}})).forEach(function(g){var f=el('figure','gfig'),i=el('img');i.src=g.foto;i.alt=g.caption||('Foto '+g.kat);i.loading='lazy';i.onerror=function(){this.src=PH;};f.appendChild(i);
-   var c=el('figcaption');c.appendChild(el('b',null,g.kat||''));c.appendChild(el('span',null,g.caption||''));f.appendChild(c);fo.appendChild(f)});
-  var PL='<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F6B21A"/><path d="M10 8l6 4-6 4z" fill="#073B66"/></svg>';
-  (vd.length?vd:pc.map(function(c){return {kat:c,empty:1}})).forEach(function(g){var w=el('div','gvid'),n;
-   if(g.video){n=el('video');n.controls=true;n.preload='metadata';n.src=g.video}else if(g.link){n=el('a','v');n.href=g.link;n.target='_blank';n.rel='noopener';n.innerHTML=PL+'<span>Tonton video</span>'}else{n=el('div','v');n.innerHTML=PL+'<span style="font-size:13px;color:#9BD3F5;font-weight:500">Video akan tampil di sini</span>'}
-   w.appendChild(n);var p=el('p');p.appendChild(el('b',null,g.kat||''));p.appendChild(d.createTextNode(' '+(g.caption||'')));w.appendChild(p);vi.appendChild(w)})}
+ var cur='Semua',ch=$('chips'),fo=$('fotos'),vi=$('videos'),FOTO_RINGKAS=4,VIDEO_RINGKAS=2,FOTO_HAL=12,VIDEO_HAL=6,nF=FOTO_HAL,nV=VIDEO_HAL;
+ var PL='<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#F6B21A"/><path d="M10 8l6 4-6 4z" fill="#073B66"/></svg>';
+ function figur(g){var f=el('figure','gfig'),i=el('img');f.style.maxWidth='min(100%,340px)';i.src=g.foto;i.alt=g.caption||('Foto '+g.kat);i.loading='lazy';i.onerror=function(){this.src=PH;};f.appendChild(i);
+  var c=el('figcaption');c.appendChild(el('b',null,g.kat||''));c.appendChild(el('span',null,g.caption||''));f.appendChild(c);return f}
+ function vid(g){var w=el('div','gvid'),n;w.style.maxWidth='min(100%,480px)';
+  if(g.video){n=el('video');n.controls=true;n.preload='metadata';n.src=g.video}else if(g.link){n=el('a','v');n.href=g.link;n.target='_blank';n.rel='noopener';n.innerHTML=PL+'<span>Tonton video</span>'}else{n=el('div','v');n.innerHTML=PL+'<span style="font-size:13px;color:#9BD3F5;font-weight:500">Video akan tampil di sini</span>'}
+  w.appendChild(n);var p=el('p');p.appendChild(el('b',null,g.kat||''));p.appendChild(d.createTextNode(' '+(g.caption||'')));w.appendChild(p);return w}
+ function tombol(teks,fn){var b=el('button',null,teks);b.type='button';b.onclick=fn;b.style.cssText='min-height:44px;padding:0 22px;border:2px solid #073B66;background:#fff;color:#073B66;border-radius:999px;font:700 15px inherit;font-family:inherit;cursor:pointer';return b}
+ function baris(){var r=el('div');r.style.cssText='flex:1 1 100%;display:flex;flex-wrap:wrap;gap:16px';return r}
+ function kepala(kat,n,fn){var h=el('div');h.style.cssText='flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px';
+  var t=el('h3',null,kat);t.style.cssText='margin:0;font-size:18px;font-weight:800;color:#073B66';h.appendChild(t);
+  if(fn)h.appendChild(tombol('Lihat semua ('+n+') →',fn));return h}
+ function ke(c){cur=c;nF=FOTO_HAL;nV=VIDEO_HAL;paint();var t=$('chips');if(t&&t.scrollIntoView)t.scrollIntoView({block:'start',behavior:'smooth'})}
+ function paint(){chips(ch,cats,cur,null,function(c){cur=c;nF=FOTO_HAL;nV=VIDEO_HAL;paint()});fo.textContent='';vi.textContent='';
+  var semua=cur==='Semua',sel=GAL.filter(function(g){return semua||g.kat===cur}),
+   ph=sel.filter(function(g){return g.foto&&safeUrl(g.foto)}),
+   vd=sel.filter(function(g){return g.video&&safeUrl(g.video)||g.link&&/^https:\/\//.test(g.link)}),
+   pc=cats.slice(1).filter(function(c){return semua||c===cur});
+  /* FOTO */
+  if(!ph.length){pc.forEach(function(c){fo.appendChild(figur({kat:c,foto:PH,caption:'[Foto akan tampil di sini]'}))})}
+  else if(semua){cats.slice(1).forEach(function(c){var it=ph.filter(function(g){return g.kat===c});if(!it.length)return;
+    fo.appendChild(kepala(c,it.length,it.length>FOTO_RINGKAS?function(){ke(c)}:null));var r=baris();it.slice(0,FOTO_RINGKAS).forEach(function(g){r.appendChild(figur(g))});fo.appendChild(r)})}
+  else{ph.slice(0,nF).forEach(function(g){fo.appendChild(figur(g))});
+   if(ph.length>nF){var w=el('div');w.style.cssText='flex:1 1 100%;text-align:center';w.appendChild(tombol('Tampilkan lebih banyak ('+(ph.length-nF)+' lagi)',function(){nF+=FOTO_HAL;paint()}));fo.appendChild(w)}}
+  /* VIDEO */
+  if(!vd.length){pc.forEach(function(c){vi.appendChild(vid({kat:c,empty:1}))})}
+  else if(semua){cats.slice(1).forEach(function(c){var it=vd.filter(function(g){return g.kat===c});if(!it.length)return;
+    vi.appendChild(kepala(c,it.length,it.length>VIDEO_RINGKAS?function(){ke(c)}:null));var r=baris();it.slice(0,VIDEO_RINGKAS).forEach(function(g){r.appendChild(vid(g))});vi.appendChild(r)})}
+  else{vd.slice(0,nV).forEach(function(g){vi.appendChild(vid(g))});
+   if(vd.length>nV){var w2=el('div');w2.style.cssText='flex:1 1 100%;text-align:center';w2.appendChild(tombol('Tampilkan lebih banyak ('+(vd.length-nV)+' lagi)',function(){nV+=VIDEO_HAL;paint()}));vi.appendChild(w2)}}}
  paint()}
 /* BERANDA */
 function pageBeranda(){
