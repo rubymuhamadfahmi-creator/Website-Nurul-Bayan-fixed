@@ -123,7 +123,11 @@ function pageSpmb(){
   if(sb){sb.textContent='';(K.tpqSub||[]).forEach(function(x,i){var b=btn('',i===sub,'#1E8A3A','#FFFFFF',function(){sub=i;paint()},'min-height:48px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:700');b.textContent=x;sb.appendChild(b)});var sl=$('sub-label');if(sl)sl.textContent=(K.tpqSub||[])[sub]||''}
   var lb=$('sp-label'),cl=$('sp-contacts');if(lb)lb.textContent=T.filter(function(t){return t.id===cur})[0].label;
   if(cl){cl.textContent='';(K.panitia||[]).filter(function(p){return p.jenjang===cur}).forEach(function(p){var a=el('a','wa2');a.href=p.wa?'https://wa.me/'+p.wa:'#';a.appendChild(el('b',null,p.nama));a.appendChild(el('small',null,p.peran+' · '+p.hp));cl.appendChild(a)})}}
- d.querySelectorAll('[data-foto]').forEach(function(i){var u=((K.fotoJenjang||{})[i.getAttribute('data-foto')]||[])[+i.getAttribute('data-i')];if(safeUrl(u)){i.src=u;} i.onerror=function(){this.src=PH;};});
+ var KATJ={rqa:'RQA (TK IT)',tqa:'TQA',tmq:'TMQ',tpq:'TPQ'};
+ d.querySelectorAll('[data-foto]').forEach(function(i){var j=i.getAttribute('data-foto'),n=+i.getAttribute('data-i'),u=((K.fotoJenjang||{})[j]||[])[n];
+  /* kosong di konten.js → pakai foto galeri sesuai kategori jenjang (terbaru dulu) */
+  if(!safeUrl(u)){var gf=GAL.filter(function(g){return g.kat===KATJ[j]&&g.foto&&safeUrl(g.foto)});u=gf[n]&&gf[n].foto}
+  if(safeUrl(u)){i.src=safeUrl(u);} i.onerror=function(){this.src=PH;};});
  
  // PERBAIKAN: Mencegah link video kosong melompat ke atas
  d.querySelectorAll('[data-video]').forEach(function(a){
