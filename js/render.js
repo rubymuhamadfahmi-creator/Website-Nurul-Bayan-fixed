@@ -131,8 +131,11 @@ function pageSpmb(){
  
  // PERBAIKAN: Mencegah link video kosong melompat ke atas
  d.querySelectorAll('[data-video]').forEach(function(a){
-   var u=(K.videoJenjang||{})[a.getAttribute('data-video')];
-   if(/^https?:\/\//.test(u||'')){
+   var vj=a.getAttribute('data-video'),u=(K.videoJenjang||{})[vj];
+   /* kosong di konten.js → pakai video/tautan dari Galeri sesuai kategori jenjang */
+   if(!/^https?:\/\//.test(u||'')){var gv=GAL.filter(function(g){return g.kat===KATJ[vj]&&((g.link&&/^https?:\/\//.test(g.link))||(g.video&&safeUrl(g.video)))})[0];
+     if(gv){u=(gv.link&&/^https?:\/\//.test(gv.link))?gv.link:(/^https?:\/\//.test(gv.video)?gv.video:encodeURI(safeUrl(gv.video)))}}
+   if(/^https?:\/\//.test(u||'')||/^video\//.test(u||'')){
      a.href=u; a.target='_blank'; a.rel='noopener';
      var sp=a.querySelectorAll('span')[1]; if(sp) sp.hidden=true;
    } else {
