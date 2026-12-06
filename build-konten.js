@@ -124,6 +124,7 @@ function buildGaleri() {
     if (d.link) P.push("link:" + q(d.link));
     if (d.caption) P.push("caption:" + q(d.caption));
     if (d.tanggal) P.push("tanggal:" + q(tgl(d.tanggal)));
+    if (d.spmb === false || d.spmb === "false") P.push("spmb:false");
     return " {" + P.join(", ") + "},";
   }).filter(Boolean);
   tulis("js/galeri.js", "/* Galeri — dihasilkan otomatis oleh build-konten.js dari folder konten/galeri-... JANGAN diedit manual; gunakan /admin/. */", "NBI_GALERI", items, "item");
