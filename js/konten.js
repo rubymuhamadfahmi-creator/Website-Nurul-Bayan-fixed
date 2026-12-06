@@ -10,19 +10,18 @@ window.NBI_KONTEN={
  alamatDaftar:"Jl. Raya Proklamasi Kalangsari (samping Apotek DD), Rengasdengklok, Karawang, Jawa Barat 41352",
  email:"",            /* isi alamat email; kosong = tetap tampil [Alamat email] */
  jam:"Senin – Jumat, 08.00 – 12.00 WIB",
- sosialTeks:"@nurulbayan_islamicschool di YouTube, TikTok, Threads, Instagram, dan Facebook",
+ sosialTeks:"Rumah Pendidikan Nurul Bayan di Facebook, YouTube, dan TikTok; @nurulbayan_islamicschool di Instagram",
  /* Peta Google Maps di bagian Kontak. Kosong = otomatis memakai petaCari.
     Untuk titik yang tepat: Google Maps → cari lokasi → Bagikan → Sematkan peta → salin alamat setelah src=" (yang diawali https://www.google.com/maps/embed?pb=...) dan tempel di petaEmbed. */
  petaCari:"Jl. Proklamasi Kabupaten No.198 Kalangsari Rengasdengklok Karawang",
  petaEmbed:"",
  /* Ikon sosial media (urutan = urutan tampil). n: Facebook | Instagram | YouTube | TikTok | Threads | X
-    Hapus baris untuk menyembunyikan. PERIKSA alamat tiap akun, hanya Facebook yang sudah dipastikan. */
+    Hapus baris untuk menyembunyikan. */
  sosial:[
   {n:"Facebook",  u:"https://www.facebook.com/RumahPendidikanNurulBayan/"},
   {n:"Instagram", u:"https://www.instagram.com/nurulbayan_islamicschool/"},
-  {n:"YouTube",   u:"https://www.youtube.com/@nurulbayan_islamicschool"},
-  {n:"TikTok",    u:"https://www.tiktok.com/@nurulbayan_islamicschool"},
-  {n:"Threads",   u:"https://www.threads.net/@nurulbayan_islamicschool"}
+  {n:"YouTube",   u:"https://www.youtube.com/@rumahpendidikannurulbayan"},
+  {n:"TikTok",    u:"https://www.tiktok.com/@nurulbayan_islamicschool"}
  ],
 
  /* Banner kuning di paling atas & kartu SPMB di samping */
