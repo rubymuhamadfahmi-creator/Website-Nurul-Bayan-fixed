@@ -38,11 +38,24 @@ if(sd){
 }
 d.querySelectorAll('[data-k]').forEach(function(e){var v=K[e.getAttribute('data-k')];if(v)e.textContent=v});
 
+/* Ikon sosial media: Font Awesome Free (CC BY 4.0, fontawesome.com) */
+var SOC={"Facebook":{vb:"0 0 320 512",d:"M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z",c:"#3B5998"},
+"Instagram":{vb:"0 0 448 512",d:"M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z",c:"#E4146F"},
+"YouTube":{vb:"0 0 576 512",d:"M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z",c:"#D61F26"},
+"TikTok":{vb:"0 0 448 512",d:"M448.5 209.9c-44 .1-87-13.6-122.8-39.2l0 178.7c0 33.1-10.1 65.4-29 92.6s-45.6 48-76.6 59.6-64.8 13.5-96.9 5.3-60.9-25.9-82.7-50.8-35.3-56-39-88.9 2.9-66.1 18.6-95.2 40-52.7 69.6-67.7 62.9-20.5 95.7-16l0 89.9c-15-4.7-31.1-4.6-46 .4s-27.9 14.6-37 27.3-14 28.1-13.9 43.9 5.2 31 14.5 43.7 22.4 22.1 37.4 26.9 31.1 4.8 46-.1 28-14.4 37.2-27.1 14.2-28.1 14.2-43.8l0-349.4 88 0c-.1 7.4 .6 14.9 1.9 22.2 3.1 16.3 9.4 31.9 18.7 45.7s21.3 25.6 35.2 34.6c19.9 13.1 43.2 20.1 67 20.1l0 87.4z",c:"#5E6670"},
+"Threads":{vb:"0 0 448 512",d:"M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z",c:"#1F2937"},
+"X":{vb:"0 0 448 512",d:"M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z",c:"#1DA1F2"}};
+function socHtml(){var L=K.sosial||[],o='';for(var i=0;i<L.length;i++){var s=SOC[L[i].n];if(!s||!/^https?:\/\//.test(L[i].u||''))continue;
+ o+='<a class="soc" href="'+esc(L[i].u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(L[i].n)+' Rumah Pendidikan Nurul Bayan" title="'+esc(L[i].n)+'" style="background:'+s.c+'"><svg viewBox="'+s.vb+'" width="20" height="20" aria-hidden="true" focusable="false"><path fill="#fff" d="'+s.d+'"/></svg></a>'}return o}
+function petaHtml(){var u=K.petaEmbed||('https://maps.google.com/maps?q='+encodeURIComponent(K.petaCari||K.alamat||'')+'&z=16&output=embed');
+ return '<iframe title="Peta lokasi '+esc(K.nama||'')+'" src="'+esc(u)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'}
+
 /* footer */
-var full=P==='beranda',F=mk('<footer class="ftr'+(full?' full':'')+'"><div class="ftr-in"><div class="who"><img src="img/logo.png" alt=""><div><b>'+esc(K.nama)+'</b><p>'+esc(K.alamat)+'</p></div></div>'+
+var full=P==='beranda',F=mk('<footer class="ftr'+(full?' full':'')+'"><div class="ftr-in"><div class="who"><img src="img/logo.png" alt=""><div><b>'+esc(K.nama)+'</b><p>'+esc(K.alamat)+'</p></div></div>'+(socHtml()?'<div class="col sos"><h4>Ikuti Kami</h4><div class="socs">'+socHtml()+'</div></div>':'')+
  (full?'<div class="col"><h4>Menu</h4><a href="index.html#tentang">Tentang</a><a href="index.html#visi">Visi &amp; Misi</a><a href="index.html#jenjang">Jenjang Pendidikan</a><a href="berita.html">Berita</a>'+(NA?'<a href="artikel.html">Artikel</a>':'')+'<a href="galeri.html">Galeri</a><a href="spmb.html">'+esc(K.spmbJudul)+'</a><a href="index.html#kontak">Kontak</a></div>':'<a class="back" href="index.html">← Kembali ke beranda</a>')+
  '</div><div class="copy"><p>© '+new Date().getFullYear()+' Yayasan '+esc(K.nama)+'. Semua hak dilindungi.</p></div></footer>');
 d.body.appendChild(F.firstChild);
+var pe=d.getElementById('peta');if(pe)pe.innerHTML=petaHtml();var sk=d.getElementById('sosial-kontak');if(sk)sk.innerHTML=socHtml();
 
 /* dock HP + chat + menu samping */
 var box=d.createElement('div');d.body.appendChild(box);var st={more:false,chat:false,ans:-1};
@@ -81,26 +94,11 @@ if(P==='beranda'){
  sal.addEventListener('click',function(e){var t=e.target.closest('[data-s]');if(!t)return;var s=t.getAttribute('data-s');
   if(s==='play'){play();return}if(s==='in')play();remember();entered=true;salam()});
  salam();
+ /* beri jarak otomatis di bawah banner + header agar logo sambutan tidak tertutup */
  function fit(){var dlg=sal.querySelector('[role=dialog]'),hd=d.querySelector('.hdr');if(dlg&&hd)dlg.style.paddingTop=(hd.offsetTop+hd.offsetHeight+20)+'px'}
  fit();addEventListener('resize',fit);addEventListener('load',fit);
  function dismiss(){if(entered)return;remember();entered=true;salam()}
  d.addEventListener('keydown',function(e){if(e.key==='Escape')dismiss()});
  d.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.hdr a'))dismiss()});
 }
-})();
-/* URL bersih: tanpa .html dan tanpa index (hanya di domain yrpnurulbayan.my.id) */
-(function(){
-if(!/(^|\.)yrpnurulbayan\.my\.id$/.test(location.hostname))return;
-function clean(u){
- if(!u||/^([a-z][a-z0-9+.\-]*:|\/|#)/i.test(u))return u;
- var m=u.match(/^(?:\.\/)?([a-z0-9_\-]+)\.html(?=$|[?#])(.*)$/i);
- if(!m)return u;
- return (m[1].toLowerCase()==='index'?'./':m[1])+m[2];
-}
-function fix(){var l=document.querySelectorAll('a[href]');for(var i=0;i<l.length;i++){var v=l[i].getAttribute('href'),n=clean(v);if(n!==v)l[i].setAttribute('href',n)}}
-fix();
-var t=0;try{new MutationObserver(function(){if(t)return;t=requestAnimationFrame(function(){t=0;fix()})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
-var p=location.pathname,np=p.replace(/\/index\.html$/,'/').replace(/\.html$/,'');
-if(np!==p){try{history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}
-try{var c=document.querySelector('link[rel="canonical"]')||document.head.appendChild(document.createElement('link'));c.rel='canonical';c.href='https://yrpnurulbayan.my.id'+np}catch(e){}
 })();
