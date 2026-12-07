@@ -175,3 +175,37 @@ section[style*="background:#073B66"][style*="border-radius:16px"]{background-ima
 /* kotak video di halaman jenjang */
 a[style*="border-radius:14px"][style*="background:#073B66"]{background-image:linear-gradient(135deg,#0A4A7F 0%,#073B66 60%,#05294A 100%)!important}
 @media print{.card,.nc,.gfig,.rd{background-image:none!important}}
+
+/* ===== efek mengambang + efek sentuh (dock HP) ===== */
+.dock-nav,.dock-chat,.salam-btn{
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 2px 4px rgba(7,59,102,.10),0 10px 20px rgba(7,59,102,.18),0 22px 44px rgba(7,59,102,.22),inset 0 1px 0 rgba(255,255,255,.9);
+  border:1px solid rgba(255,255,255,.65);
+}
+.dock-nav{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);animation:dockIn .55s cubic-bezier(.2,.9,.3,1.2) both}
+.dock-chat{animation:dockIn .55s .08s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes dockIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+/* naik-turun halus supaya terasa melayang */
+@media (prefers-reduced-motion:no-preference){
+  .dock-chat{animation:dockIn .55s .08s cubic-bezier(.2,.9,.3,1.2) both,floaty 4.5s 1s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+}
+/* tombol di dock */
+.dock-nav a,.dock-nav button{position:relative;overflow:hidden;border-radius:24px;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background-color .2s,color .2s}
+.dock-nav a svg,.dock-nav button svg{transition:transform .22s cubic-bezier(.3,1.8,.5,1)}
+.dock-nav a:active,.dock-nav button:active{transform:scale(.88);background:rgba(11,111,184,.12)}
+.dock-nav a:active svg,.dock-nav button:active svg{transform:translateY(-3px) scale(1.15)}
+.dock-nav .cap{transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.dock-nav a:active .cap{transform:scale(1.12) rotate(-6deg);box-shadow:0 8px 20px rgba(246,178,26,.75)}
+.dock-chat{transition:transform .2s cubic-bezier(.3,1.6,.5,1),background-color .2s}
+.dock-chat:active{animation:none;transform:scale(.88);background:#EAF5FD}
+.salam-btn:active{transform:scale(.88)}
+/* riak (ripple) saat disentuh */
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:rip .55s ease-out forwards}
+.dock-chat,.salam-btn{overflow:visible}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* panel & menu samping ikut melayang */
+.dock-panel{border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 8px rgba(7,59,102,.12),0 18px 40px rgba(7,59,102,.28);animation:dockIn .3s ease both}
+.drawer{top:12px;right:12px;bottom:12px;border-radius:24px;border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 10px rgba(7,59,102,.15),-6px 12px 48px rgba(7,59,102,.4);animation:drawerIn .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes drawerIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.drawer .ql a:active,.qb:active{background:#EAF5FD;transform:scale(.98)}
