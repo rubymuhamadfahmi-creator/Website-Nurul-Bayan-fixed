@@ -159,3 +159,19 @@ a[style*="border-radius:14px"][style*="background:#073B66"]{border-radius:18px!i
 .pdfbox{border-radius:18px;box-shadow:var(--sh-mini)}
 @media (prefers-reduced-motion:reduce){.nc,.gfig,a[style*="border-radius:12px"]{transition:none}.nc:hover,.gfig:hover,a[style*="border-radius:12px"]:hover{transform:none}}
 @media print{[style*="border-radius"],.nc,.gfig,.rd{box-shadow:none!important}}
+
+/* ===== Gradasi lembut pada kartu (seperti halaman Struktur) ===== */
+.card{border-radius:22px;border-color:#E3ECF4;box-shadow:var(--sh-kartu);background-image:linear-gradient(180deg,#EEF6FD 0%,#FFFFFF 65%)}
+[style*="border:1px solid #DCE6EE"][style*="background:#fff"]{background-image:linear-gradient(180deg,#EEF6FD 0%,#FFFFFF 65%)!important}
+.nc,.gfig,.rd{background-image:linear-gradient(180deg,#F1F7FD 0%,#FFFFFF 60%)}
+.pdfbox{background-image:linear-gradient(180deg,#EEF6FD,#F7FAFC)}
+/* bagian biru tua & kotak Visi */
+section[style*="background:#073B66"][style*="border-radius:16px"]{background-image:radial-gradient(620px 260px at 88% -10%,rgba(63,162,228,.38),transparent 70%),linear-gradient(135deg,#0A4A7F 0%,#073B66 55%,#05294A 100%)!important}
+[style*="border-radius:16px"][style*="background:#0B6FB8"]{background-image:linear-gradient(135deg,#0B6FB8 0%,#3FA2E4 100%)!important}
+/* kartu info kuning di sidebar */
+.card[style*="background:#F6B21A"],aside [style*="background:#F6B21A"][style*="border-radius"]{background-image:linear-gradient(135deg,#F6B21A 0%,#F9CE5C 100%)!important}
+/* kotak pastel (NPYP, NPSN, misi, dll.) */
+[style*="border-radius:12px"][style*="background:#"]{background-image:linear-gradient(135deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%)!important}
+/* kotak video di halaman jenjang */
+a[style*="border-radius:14px"][style*="background:#073B66"]{background-image:linear-gradient(135deg,#0A4A7F 0%,#073B66 60%,#05294A 100%)!important}
+@media print{.card,.nc,.gfig,.rd{background-image:none!important}}
