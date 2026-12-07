@@ -132,3 +132,30 @@ a.soc:hover,a.soc:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px
 .peta{margin:20px 0 16px}.peta iframe{display:block;width:100%;height:340px;border:0;border-radius:12px;background:#E6EEF5}
 @media (max-width:600px){.peta iframe{height:280px}}
 @media (prefers-reduced-motion:reduce){a.soc{transition:none}}
+
+/* ===== Kartu bergaya halus (sudut lebih bulat + bayangan lembut + efek angkat) =====
+   Hanya mengubah tampilan kartu; susunan, warna, dan isi halaman tidak berubah. */
+:root{--sh-kartu:0 14px 34px -14px rgba(7,59,102,.30),0 0 0 1px #E3ECF4;--sh-kartu-h:0 24px 46px -18px rgba(7,59,102,.40),0 0 0 1px #CFE2F2;--sh-mini:0 8px 20px -12px rgba(7,59,102,.30)}
+/* bagian & kartu berbingkai (inline) */
+[style*="border:1px solid #DCE6EE"][style*="border-radius:16px"]{border-radius:22px!important;box-shadow:var(--sh-kartu)!important}
+[style*="border:1px solid #DCE6EE"][style*="border-radius:14px"]{border-radius:20px!important;box-shadow:var(--sh-kartu)!important}
+/* kotak berwarna penuh (bagian biru tua, kotak Visi) */
+[style*="border-radius:16px"][style*="background:#073B66"],[style*="border-radius:16px"][style*="background:#0B6FB8"]{border-radius:22px!important;box-shadow:0 20px 44px -18px rgba(7,59,102,.55)!important}
+/* kotak info & misi berlatar pastel, kartu tautan putih */
+[style*="border-radius:12px"][style*="background:#"]{border-radius:16px!important;box-shadow:var(--sh-mini)}
+a[style*="border-radius:12px"]{transition:transform .2s ease,box-shadow .2s ease}
+a[style*="border-radius:12px"]:hover{transform:translateY(-3px);box-shadow:var(--sh-kartu-h)!important}
+/* foto & kotak video di halaman jenjang */
+img[style*="border-radius:14px"]{border-radius:18px!important;box-shadow:0 12px 26px -14px rgba(7,59,102,.45)}
+a[style*="border-radius:14px"][style*="background:#073B66"]{border-radius:18px!important;box-shadow:0 12px 26px -14px rgba(7,59,102,.55)}
+/* kartu berita, artikel, galeri */
+.nc{border-radius:22px;border-color:#E3ECF4;box-shadow:var(--sh-kartu);transition:transform .2s ease,box-shadow .2s ease}
+.nc.sm{border-radius:18px}
+.nc:hover{border-color:#CFE2F2;box-shadow:var(--sh-kartu-h);transform:translateY(-4px)}
+.gfig{border-radius:20px;border-color:#E3ECF4;box-shadow:var(--sh-kartu);transition:transform .2s ease,box-shadow .2s ease}
+.gfig:hover{box-shadow:var(--sh-kartu-h);transform:translateY(-4px)}
+.gvid video,.gvid a.v,.gvid div.v{border-radius:18px;box-shadow:0 12px 26px -14px rgba(7,59,102,.5)}
+.rd{border-radius:24px;border-color:#E3ECF4;box-shadow:var(--sh-kartu)}
+.pdfbox{border-radius:18px;box-shadow:var(--sh-mini)}
+@media (prefers-reduced-motion:reduce){.nc,.gfig,a[style*="border-radius:12px"]{transition:none}.nc:hover,.gfig:hover,a[style*="border-radius:12px"]:hover{transform:none}}
+@media print{[style*="border-radius"],.nc,.gfig,.rd{box-shadow:none!important}}
