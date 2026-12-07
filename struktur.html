@@ -16,6 +16,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=1">
+<style>
+.tree{--ln:#9BBBD4;overflow-x:auto;padding:4px 0 12px}
+.tree ul{list-style:none;margin:0;padding:24px 0 0;display:flex;justify-content:center;position:relative}
+.tree>ul{padding-top:0;min-width:max-content;margin:0 auto}
+.tree li{list-style:none;position:relative;padding:24px 5px 0;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:24px;border-top:2px solid var(--ln)}
+.tree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0 none}
+.tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);height:24px}
+.tree>ul>li{padding-top:0}.tree>ul>li::before,.tree>ul>li::after{display:none}
+.nd{width:224px;background:#fff;border:1px solid #DCE6EE;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 1px 3px rgba(7,59,102,.08)}
+.nd h3{margin:0;padding:10px 14px;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:#073B66}
+.nd .r{padding:9px 14px;border-top:1px solid #EDF2F7}.nd .r:first-of-type{border-top:0}
+.nd .r small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0B6FB8}
+.nd .r b{display:block;font-size:15px;font-weight:800;color:#073B66;line-height:1.3}
+.nd .r.k small{color:#A9500F}
+.nd p{margin:0;padding:9px 14px 12px;font-size:13.5px;color:#4A5B6B;border-top:1px solid #EDF2F7}
+.nd.j{width:200px;border-top:5px solid var(--c)}
+.nd.j h3{background:#fff;color:#4A5B6B;padding-bottom:4px}
+.nd.pg h3{background:#0B6FB8}.nd.pn h3{background:#2E3192}
+@media (max-width:1199px){
+ .tree{overflow:visible}.tree>ul{min-width:0;display:block}
+ .tree ul{display:block;padding:0 0 0 12px;margin:0 0 0 6px;border-left:2px solid var(--ln)}
+ .tree>ul{padding:0;margin:0;border-left:0}
+ .tree ul ul::before{display:none}
+ .tree li,.tree li:only-child{display:block;padding:14px 0 0 12px}
+ .tree li::before,.tree li:only-child::before{display:block!important;content:"";position:absolute;top:34px;left:-2px;width:12px;height:0;border:0;border-top:2px solid var(--ln);border-radius:0}
+ .tree li::after{display:none!important}
+ .tree>ul>li::before{display:none!important}.tree>ul>li{padding-left:0}
+ .nd,.nd.j{width:100%;max-width:440px}
+}
+@media (max-width:600px){.sec{padding:16px!important}}
+</style>
 </head>
 <body data-page="struktur">
 
@@ -30,29 +67,40 @@
 
 <main style="max-width:1240px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px">
 
-<section style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
-<h2 style="margin:0 0 16px;font-size:22px;font-weight:800;color:#073B66">Yayasan</h2>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px;text-align:center">
-<img src="img/placeholder.png" alt="Foto Ketua Yayasan" style="width:112px;height:112px;object-fit:cover;border-radius:50%">
-<p style="margin:10px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B6FB8">Ketua Yayasan</p>
-<p style="margin:0;font-size:17px;font-weight:800;color:#073B66">Iwan Kurnia</p>
+<section class="sec" style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
+<h2 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#073B66">Bagan Struktur Yayasan</h2>
+<p style="margin:0 0 20px;font-size:15px;color:#4A5B6B">Yayasan Rumah Pendidikan Nurul Bayan, dari Dewan Pembina hingga pengelola tiap jenjang.</p>
+<div class="tree" role="img" aria-label="Bagan struktur: Dewan Pembina membawahi Pengurus Yayasan; Pengurus membawahi jenjang RQA, TQA, TMQ dan TPQ">
+<ul>
+<li>
+<div class="nd"><h3>Dewan Pembina</h3>
+<div class="r k"><small>Ketua Pembina</small><b>Ustadz Moh Zamzami Islamy, Lc.</b></div>
+<div class="r"><small>Pembina</small><b>Ustadz Ahmad Fauzi, S.Pd.I</b></div>
+<div class="r"><small>Pembina</small><b>Ustadz Hari Febriansyah, S.Pd.I</b></div>
+<div class="r"><small>Pembina</small><b>Romi Mansyur</b></div>
 </div>
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px;text-align:center">
-<img src="img/placeholder.png" alt="Foto Sekretaris Yayasan" style="width:112px;height:112px;object-fit:cover;border-radius:50%">
-<p style="margin:10px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B6FB8">Sekretaris</p>
-<p style="margin:0;font-size:17px;font-weight:800;color:#073B66">[Nama]</p>
+<ul>
+<li>
+<div class="nd pn"><h3>Pengurus Yayasan</h3>
+<div class="r k"><small>Ketua Pengurus</small><b>Iwan Kurnia</b></div>
+<div class="r"><small>Sekretaris</small><b>Nurlaila</b></div>
+<div class="r"><small>Bendahara</small><b>Siti Rokayah</b></div>
 </div>
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px;text-align:center">
-<img src="img/placeholder.png" alt="Foto Bendahara Yayasan" style="width:112px;height:112px;object-fit:cover;border-radius:50%">
-<p style="margin:10px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B6FB8">Bendahara</p>
-<p style="margin:0;font-size:17px;font-weight:800;color:#073B66">[Nama]</p>
-</div>
+<ul>
+<li><div class="nd j" style="--c:#F28A30"><h3>RQA (TK IT)</h3><div class="r"><small>Kepala</small><b>Ustadzah Weni</b></div></div></li>
+<li><div class="nd j" style="--c:#F6B21A"><h3>TQA</h3><div class="r"><small>Kepala</small><b>Ustadz Fauzar Rahman</b></div></div></li>
+<li><div class="nd j" style="--c:#2E3192"><h3>TMQ Boarding</h3><div class="r"><small>Kepala</small><b>Ustadz Fahmi Mubarak,Lc.</b></div></div></li>
+<li><div class="nd j" style="--c:#1E8A3A"><h3>TPQ</h3><div class="r"><small>Kepala</small><b>[Nama]</b></div></div></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
 </div>
 </section>
 
 <section style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
-<h2 style="margin:0 0 16px;font-size:22px;font-weight:800;color:#073B66">Pembina &amp; pengasuh</h2>
+<h2 style="margin:0 0 16px;font-size:22px;font-weight:800;color:#073B66">Pengasuh &amp; pembimbing program</h2>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <div style="flex:1 1 280px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px">
 <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2E3192">Pengasuh / Pembina Program TMQ</p>
@@ -61,32 +109,6 @@
 <div style="flex:1 1 280px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px">
 <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A9500F">Isyraf pembelajaran Al-Qur'an (RQA &amp; TQA)</p>
 <p style="margin:2px 0 0;font-size:18px;font-weight:800;color:#073B66">Syaikh Ahmad Kamali al Barudi al Mishri</p>
-</div>
-</div>
-</section>
-
-<section style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
-<h2 style="margin:0 0 16px;font-size:22px;font-weight:800;color:#073B66">Pengelola tiap jenjang</h2>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-top:5px solid #F28A30;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5B6B">RQA (TK IT)</p>
-<p style="margin:2px 0 6px;font-size:16px;font-weight:800;color:#073B66">Kepala: Ustadzah Weni</p>
-<p style="margin:0;font-size:14px;color:#4A5B6B">Kontak pendaftaran: Ustazah Weni, Ustadzah Khodijah</p>
-</div>
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-top:5px solid #F6B21A;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5B6B">TQA</p>
-<p style="margin:2px 0 6px;font-size:16px;font-weight:800;color:#073B66">Kepala: Ustadz Fauzar Rahman</p>
-<p style="margin:0;font-size:14px;color:#4A5B6B">Kontak pendaftaran: Ustadz Fauzar Rahman, Miss Ima</p>
-</div>
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-top:5px solid #2E3192;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5B6B">TMQ Boarding</p>
-<p style="margin:2px 0 6px;font-size:16px;font-weight:800;color:#073B66">Pembina: Ustadz Fahmi Mubarak, Lc.</p>
-<p style="margin:0;font-size:14px;color:#4A5B6B">Kontak pendaftaran: Ummu Fadil</p>
-</div>
-<div style="flex:1 1 240px;min-width:0;border:1px solid #DCE6EE;border-top:5px solid #1E8A3A;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A5B6B">TPQ</p>
-<p style="margin:2px 0 6px;font-size:16px;font-weight:800;color:#073B66">Kepala: [Nama]</p>
-<p style="margin:0;font-size:14px;color:#4A5B6B">[Kontak pendaftaran]</p>
 </div>
 </div>
 </section>
