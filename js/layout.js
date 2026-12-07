@@ -78,6 +78,12 @@ function dock(){
 box.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');
  if(a==='more')st={more:!st.more,chat:false,ans:-1};else if(a==='chat')st={more:false,chat:!st.chat,ans:-1};else if(a==='close')st.more=false;else if(a==='ans')st.ans=+t.getAttribute('data-i');dock()});
 dock();
+/* efek riak saat disentuh */
+box.addEventListener('pointerdown',function(e){var t=e.target.closest('.dock-nav a,.dock-nav button,.dock-chat');if(!t)return;
+ var r=t.getBoundingClientRect(),sz=Math.max(r.width,r.height)*1.6,s=d.createElement('span');s.className='rip';
+ s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(e.clientX-r.left-sz/2)+'px;top:'+(e.clientY-r.top-sz/2)+'px';
+ if(t.classList.contains('dock-chat'))return;
+ t.appendChild(s);setTimeout(function(){s.remove()},600)});
 
 /* salam pembuka (khusus beranda) */
 if(P==='beranda'){
