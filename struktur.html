@@ -17,41 +17,59 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=1">
 <style>
-.tree{--ln:#9BBBD4;overflow-x:auto;padding:4px 0 12px}
-.tree ul{list-style:none;margin:0;padding:24px 0 0;display:flex;justify-content:center;position:relative}
+.sc{--ln:#A9CBE8;background:linear-gradient(180deg,#EEF6FD 0%,#FFFFFF 70%);border:1px solid #DCE9F5;border-radius:28px;padding:40px 24px 36px}
+.sc h2{margin:0 0 6px;font-size:clamp(22px,3vw,28px);font-weight:800;color:#073B66;text-align:center}
+.sc .sub{margin:0 auto 32px;max-width:560px;text-align:center;font-size:15.5px;color:#4A5B6B}
+.tree{overflow-x:auto;padding:6px 0 14px}
+.tree ul{list-style:none;margin:0;padding:34px 0 0;display:flex;justify-content:center;position:relative}
 .tree>ul{padding-top:0;min-width:max-content;margin:0 auto}
-.tree li{list-style:none;position:relative;padding:24px 5px 0;display:flex;flex-direction:column;align-items:center}
-.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:24px;border-top:2px solid var(--ln)}
+.tree li{list-style:none;position:relative;padding:34px 9px 0;display:flex;flex-direction:column;align-items:center}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:34px;border-top:2px solid var(--ln)}
 .tree li::after{right:auto;left:50%;border-left:2px solid var(--ln)}
 .tree li:only-child::before,.tree li:only-child::after{display:none}
 .tree li:only-child{padding-top:0}
 .tree li:first-child::before,.tree li:last-child::after{border:0 none}
-.tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 8px 0 0}
-.tree li:first-child::after{border-radius:8px 0 0 0}
-.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);height:24px}
+.tree li:last-child::before{border-right:2px solid var(--ln);border-radius:0 14px 0 0}
+.tree li:first-child::after{border-radius:14px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--ln);height:34px}
 .tree>ul>li{padding-top:0}.tree>ul>li::before,.tree>ul>li::after{display:none}
-.nd{width:224px;background:#fff;border:1px solid #DCE6EE;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 1px 3px rgba(7,59,102,.08)}
-.nd h3{margin:0;padding:10px 14px;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:#073B66}
-.nd .r{padding:9px 14px;border-top:1px solid #EDF2F7}.nd .r:first-of-type{border-top:0}
-.nd .r small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#0B6FB8}
-.nd .r b{display:block;font-size:15px;font-weight:800;color:#073B66;line-height:1.3}
-.nd .r.k small{color:#A9500F}
-.nd p{margin:0;padding:9px 14px 12px;font-size:13.5px;color:#4A5B6B;border-top:1px solid #EDF2F7}
-.nd.j{width:200px;border-top:5px solid var(--c)}
-.nd.j h3{background:#fff;color:#4A5B6B;padding-bottom:4px}
-.nd.pg h3{background:#0B6FB8}.nd.pn h3{background:#2E3192}
+.nd{--a:#073B66;--b:#0B6FB8;width:310px;background:#fff;border-radius:22px;box-shadow:0 14px 34px -14px rgba(7,59,102,.35),0 0 0 1px #E3ECF4;overflow:hidden;text-align:left}
+.nd.pn{--a:#2E3192;--b:#5560D9}
+.nd h3{margin:0;padding:15px 20px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
+.p{display:flex;align-items:center;gap:13px;padding:13px 20px;border-top:1px solid #EEF3F8}
+.nd h3+.p{border-top:0}
+.av{flex:0 0 46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));letter-spacing:.02em}
+.p small{display:block;margin-bottom:1px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.p b{display:block;font-size:15.5px;font-weight:800;line-height:1.3;color:#0B2A44}
+.p.k{background:linear-gradient(90deg,#FFF8E3,#fff)}
+.p.k .av{box-shadow:0 0 0 3px #fff,0 0 0 5px #F6B21A}
+.p.k small{color:#A9500F}
+.nd.j{width:252px;text-align:center;border-top:0;position:relative}
+.nd.j::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--a),var(--b))}
+.nd.j .top{padding:20px 18px 6px}
+.nd.j .bd{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:800;color:var(--t,#fff);background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 18px -8px var(--a)}
+.nd.j h4{margin:0;font-size:17px;font-weight:800;color:#0B2A44}
+.nd.j .st{margin:2px 0 0;font-size:12.5px;color:#5B6B7A}
+.nd.j .p{justify-content:center;text-align:left;margin-top:12px;padding:12px 16px 16px;background:#F7FAFD}
+.nd.j .av{flex-basis:40px;height:40px;font-size:13px}
+.ps{background:#fff;border:1px solid #DCE6EE;border-radius:24px;padding:28px}
+.ps h2{margin:0 0 18px;font-size:clamp(20px,2.6vw,24px);font-weight:800;color:#073B66}
+.pg2{display:flex;flex-wrap:wrap;gap:16px}
+.pg2 .nd{width:auto;flex:1 1 300px;min-width:0}
 @media (max-width:1199px){
  .tree{overflow:visible}.tree>ul{min-width:0;display:block}
- .tree ul{display:block;padding:0 0 0 12px;margin:0 0 0 6px;border-left:2px solid var(--ln)}
+ .tree ul{display:block;padding:0 0 0 12px;margin:0 0 0 8px;border-left:2px solid var(--ln)}
  .tree>ul{padding:0;margin:0;border-left:0}
  .tree ul ul::before{display:none}
- .tree li,.tree li:only-child{display:block;padding:14px 0 0 12px}
- .tree li::before,.tree li:only-child::before{display:block!important;content:"";position:absolute;top:34px;left:-2px;width:12px;height:0;border:0;border-top:2px solid var(--ln);border-radius:0}
+ .tree li,.tree li:only-child{display:block;padding:18px 0 0 14px}
+ .tree li::before,.tree li:only-child::before{display:block!important;content:"";position:absolute;top:44px;left:-2px;width:14px;height:0;border:0;border-top:2px solid var(--ln);border-radius:0}
  .tree li::after{display:none!important}
  .tree>ul>li::before{display:none!important}.tree>ul>li{padding-left:0}
- .nd,.nd.j{width:100%;max-width:440px}
+ .nd,.nd.j{width:100%;max-width:460px}
+ .nd.j{text-align:left}.nd.j .top{display:flex;align-items:center;gap:14px;padding:18px 18px 4px}.nd.j .bd{margin:0;flex:0 0 52px;width:52px;height:52px}
+ .nd.j .p{justify-content:flex-start}
 }
-@media (max-width:600px){.sec{padding:16px!important}}
+@media (max-width:600px){.sc{padding:28px 14px 24px;border-radius:22px}.ps{padding:20px 16px}}
 </style>
 </head>
 <body data-page="struktur">
@@ -67,30 +85,30 @@
 
 <main style="max-width:1240px;margin:0 auto;padding:40px 24px 80px;display:flex;flex-direction:column;gap:32px">
 
-<section class="sec" style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
-<h2 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#073B66">Bagan Struktur Yayasan</h2>
-<p style="margin:0 0 20px;font-size:15px;color:#4A5B6B">Yayasan Rumah Pendidikan Nurul Bayan, dari Dewan Pembina hingga pengelola tiap jenjang.</p>
+<section class="sc" aria-labelledby="bagan">
+<h2 id="bagan">Bagan Struktur Yayasan</h2>
+<p class="sub">Yayasan Rumah Pendidikan Nurul Bayan, dari Dewan Pembina hingga pengelola tiap jenjang.</p>
 <div class="tree" role="img" aria-label="Bagan struktur: Dewan Pembina membawahi Pengurus Yayasan; Pengurus membawahi jenjang RQA, TQA, TMQ dan TPQ">
 <ul>
 <li>
 <div class="nd"><h3>Dewan Pembina</h3>
-<div class="r k"><small>Ketua Pembina</small><b>Ustadz Moh Zamzami Islamy, Lc.</b></div>
-<div class="r"><small>Pembina</small><b>Ustadz Ahmad Fauzi, S.Pd.I</b></div>
-<div class="r"><small>Pembina</small><b>Ustadz Hari Febriansyah, S.Pd.I</b></div>
-<div class="r"><small>Pembina</small><b>Romi Mansyur</b></div>
+<div class="p k"><span class="av" aria-hidden="true">MZ</span><div><small>Ketua Pembina</small><b>Ustadz Moh Zamzami Islamy, Lc.</b></div></div>
+<div class="p"><span class="av" aria-hidden="true">AF</span><div><small>Pembina</small><b>Ustadz Ahmad Fauzi, S.Pd.I</b></div></div>
+<div class="p"><span class="av" aria-hidden="true">HF</span><div><small>Pembina</small><b>Ustadz Hari Febriansyah, S.Pd.I</b></div></div>
+<div class="p"><span class="av" aria-hidden="true">RM</span><div><small>Pembina</small><b>Romi Mansyur</b></div></div>
 </div>
 <ul>
 <li>
 <div class="nd pn"><h3>Pengurus Yayasan</h3>
-<div class="r k"><small>Ketua Pengurus</small><b>Iwan Kurnia</b></div>
-<div class="r"><small>Sekretaris</small><b>Nurlaila</b></div>
-<div class="r"><small>Bendahara</small><b>Siti Rokayah</b></div>
+<div class="p k"><span class="av" aria-hidden="true">IK</span><div><small>Ketua Pengurus</small><b>Iwan Kurnia</b></div></div>
+<div class="p"><span class="av" aria-hidden="true">NL</span><div><small>Sekretaris</small><b>Nurlaila</b></div></div>
+<div class="p"><span class="av" aria-hidden="true">SR</span><div><small>Bendahara</small><b>Siti Rokayah</b></div></div>
 </div>
 <ul>
-<li><div class="nd j" style="--c:#F28A30"><h3>RQA (TK IT)</h3><div class="r"><small>Kepala</small><b>Ustadzah Weni</b></div></div></li>
-<li><div class="nd j" style="--c:#F6B21A"><h3>TQA</h3><div class="r"><small>Kepala</small><b>Ustadz Fauzar Rahman</b></div></div></li>
-<li><div class="nd j" style="--c:#2E3192"><h3>TMQ Boarding</h3><div class="r"><small>Kepala</small><b>Ustadz Fahmi Mubarak,Lc.</b></div></div></li>
-<li><div class="nd j" style="--c:#1E8A3A"><h3>TPQ</h3><div class="r"><small>Kepala</small><b>[Nama]</b></div></div></li>
+<li><div class="nd j" style="--a:#F28A30;--b:#F7B070;--t:#fff"><div class="top"><div class="bd">RQA</div><div><h4>RQA (TK IT)</h4><p class="st">Setingkat TK</p></div></div><div class="p"><span class="av" aria-hidden="true">W</span><div><small>Kepala</small><b>Ustadzah Weni</b></div></div></div></li>
+<li><div class="nd j" style="--a:#E8A200;--b:#F9CB52;--t:#3A2A00"><div class="top"><div class="bd">TQA</div><div><h4>TQA</h4><p class="st">Setingkat SD/MI</p></div></div><div class="p"><span class="av" aria-hidden="true">FR</span><div><small>Kepala</small><b>Ustadz Fauzar Rahman</b></div></div></div></li>
+<li><div class="nd j" style="--a:#2E3192;--b:#5560D9;--t:#fff"><div class="top"><div class="bd">TMQ</div><div><h4>TMQ</h4><p class="st">Boarding SMP &amp; SMA</p></div></div><div class="p"><span class="av" aria-hidden="true">FM</span><div><small>Kepala</small><b>Ustadz Fahmi Mubarak, Lc.</b></div></div></div></li>
+<li><div class="nd j" style="--a:#1E8A3A;--b:#3DB765;--t:#fff"><div class="top"><div class="bd">TPQ</div><div><h4>TPQ</h4><p class="st">Taman Pendidikan Al-Qur&#8217;an</p></div></div><div class="p"><span class="av" aria-hidden="true">?</span><div><small>Kepala</small><b>[Nama]</b></div></div></div></li>
 </ul>
 </li>
 </ul>
@@ -99,17 +117,11 @@
 </div>
 </section>
 
-<section style="background:#fff;border:1px solid #DCE6EE;border-radius:16px;padding:28px">
-<h2 style="margin:0 0 16px;font-size:22px;font-weight:800;color:#073B66">Pengasuh &amp; pembimbing program</h2>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:1 1 280px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2E3192">Pengasuh / Pembina Program TMQ</p>
-<p style="margin:2px 0 0;font-size:18px;font-weight:800;color:#073B66">Ustadz Fahmi Mubarak, Lc.</p>
-</div>
-<div style="flex:1 1 280px;min-width:0;border:1px solid #DCE6EE;border-radius:14px;padding:18px">
-<p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A9500F">Isyraf pembelajaran Al-Qur'an (RQA &amp; TQA)</p>
-<p style="margin:2px 0 0;font-size:18px;font-weight:800;color:#073B66">Syaikh Ahmad Kamali al Barudi al Mishri</p>
-</div>
+<section class="ps" aria-labelledby="pengasuh">
+<h2 id="pengasuh">Pengasuh &amp; pembimbing program</h2>
+<div class="pg2">
+<div class="nd pn" style="--a:#0B6FB8;--b:#3FA2E4"><div class="p"><span class="av" aria-hidden="true">FM</span><div><small>Pengasuh / Pembina Program TMQ</small><b>Ustadz Fahmi Mubarak, Lc.</b></div></div></div>
+<div class="nd" style="--a:#A9500F;--b:#E58A33"><div class="p"><span class="av" aria-hidden="true">AK</span><div><small>Isyraf pembelajaran Al-Qur&#8217;an (RQA &amp; TQA)</small><b>Syaikh Ahmad Kamali al Barudi al Mishri</b></div></div></div>
 </div>
 </section>
 
