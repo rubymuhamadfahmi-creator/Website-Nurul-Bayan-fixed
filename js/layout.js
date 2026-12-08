@@ -8,9 +8,9 @@ var SVG=function(p,w,x){return '<svg width="'+(w||24)+'" height="'+(w||24)+'" vi
 var IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/>',
  cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
  spk:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a8 8 0 0 1 0 11"/>'};
-var NAV=[['Beranda','index.html','beranda'],['Tentang','index.html#tentang'],['Struktur','struktur.html','struktur'],['Visi & Misi','index.html#visi'],['Jenjang Pendidikan','index.html#jenjang'],['Berita','berita.html','berita']];
-if(NA)NAV.push(['Artikel','artikel.html','artikel']);NAV.push(['Galeri','galeri.html','galeri'],['Kontak','index.html#kontak']);
-var QL=[['Beranda','index.html','beranda'],['Tentang Lembaga','index.html#tentang'],['Struktur Organisasi','struktur.html','struktur'],['Visi & Misi','index.html#visi'],['Jenjang Pendidikan','index.html#jenjang'],['Berita','berita.html','berita']];
+var NAV=[['Beranda','/','beranda'],['Tentang','/#tentang'],['Struktur','struktur.html','struktur'],['Visi & Misi','/#visi'],['Jenjang Pendidikan','/#jenjang'],['Berita','berita.html','berita']];
+if(NA)NAV.push(['Artikel','artikel.html','artikel']);NAV.push(['Galeri','galeri.html','galeri'],['Kontak','/#kontak']);
+var QL=[['Beranda','/','beranda'],['Tentang Lembaga','/#tentang'],['Struktur Organisasi','struktur.html','struktur'],['Visi & Misi','/#visi'],['Jenjang Pendidikan','/#jenjang'],['Berita','berita.html','berita']];
 if(NA)QL.push(['Artikel','artikel.html','artikel']);QL.push(['Galeri','galeri.html','galeri']);
 function ql(list,extra){return list.map(function(x){return '<a href="'+x[1]+'"'+(x[2]===P?' class="on"':'')+'>'+esc(x[0])+'</a>'}).join('')+(extra||'')}
 function wa(p){return p.wa?'https://wa.me/'+p.wa:'#'}
@@ -19,7 +19,7 @@ function contacts(js){return js.map(function(l){var ps=(K.panitia||[]).filter(fu
 
 /* banner + header */
 var top=mk('<a class="banner" href="spmb.html">'+esc(P==='spmb'?K.bannerSpmb:K.banner)+'</a>'+
-'<header class="hdr"><div class="hdr-in"><a class="brand" href="index.html"><img src="img/logo.png" alt="Logo Yayasan '+esc(K.nama)+'"><span><b>'+esc(K.nama)+'</b><small>'+esc(K.lokasi)+'</small></span></a>'+
+'<header class="hdr"><div class="hdr-in"><a class="brand" href="/"><img src="img/logo.png" alt="Logo Yayasan '+esc(K.nama)+'"><span><b>'+esc(K.nama)+'</b><small>'+esc(K.lokasi)+'</small></span></a>'+
 '<nav class="menu deskonly" aria-label="Menu utama">'+NAV.map(function(x){return '<a href="'+x[1]+'"'+(x[2]===P?' class="on" aria-current="page"':'')+'>'+esc(x[0])+'</a>'}).join('')+'<a class="cta'+(P==='spmb'?' on':'')+'" href="spmb.html">SPMB</a></nav></div></header>');
 while(top.lastChild)d.body.insertBefore(top.lastChild,d.body.firstChild);
 
@@ -52,7 +52,7 @@ function petaHtml(){var u=K.petaEmbed||('https://maps.google.com/maps?q='+encode
 
 /* footer */
 var full=P==='beranda',F=mk('<footer class="ftr'+(full?' full':'')+'"><div class="ftr-in"><div class="who"><img src="img/logo.png" alt=""><div><b>'+esc(K.nama)+'</b><p>'+esc(K.alamat)+'</p></div></div>'+(socHtml()?'<div class="col sos"><h4>Ikuti Kami</h4><div class="socs">'+socHtml()+'</div></div>':'')+
- (full?'<div class="col"><h4>Menu</h4><a href="index.html#tentang">Tentang</a><a href="index.html#visi">Visi &amp; Misi</a><a href="index.html#jenjang">Jenjang Pendidikan</a><a href="berita.html">Berita</a>'+(NA?'<a href="artikel.html">Artikel</a>':'')+'<a href="galeri.html">Galeri</a><a href="spmb.html">'+esc(K.spmbJudul)+'</a><a href="index.html#kontak">Kontak</a></div>':'<a class="back" href="index.html">← Kembali ke beranda</a>')+
+ (full?'<div class="col"><h4>Menu</h4><a href="/#tentang">Tentang</a><a href="/#visi">Visi &amp; Misi</a><a href="/#jenjang">Jenjang Pendidikan</a><a href="berita.html">Berita</a>'+(NA?'<a href="artikel.html">Artikel</a>':'')+'<a href="galeri.html">Galeri</a><a href="spmb.html">'+esc(K.spmbJudul)+'</a><a href="/#kontak">Kontak</a></div>':'<a class="back" href="/">← Kembali ke beranda</a>')+
  '</div><div class="copy"><p>© '+new Date().getFullYear()+' Yayasan '+esc(K.nama)+'. Semua hak dilindungi.</p></div></footer>');
 d.body.appendChild(F.firstChild);
 var pe=d.getElementById('peta');if(pe)pe.innerHTML=petaHtml();var sk=d.getElementById('sosial-kontak');if(sk)sk.innerHTML=socHtml();
@@ -62,7 +62,7 @@ var box=d.createElement('div');d.body.appendChild(box);var st={more:false,chat:f
 var act={beranda:'home',berita:'berita',spmb:'spmb'}[P]||'';
 function col(k){return act===k?'#0B6FB8':'#4A5B6B'}
 function dock(){
- var h='<nav class="dock-nav" aria-label="Navigasi bawah"><a href="index.html" style="color:'+col('home')+'">'+SVG(IC.home)+'<span class="t">Home</span></a>'+
+ var h='<nav class="dock-nav" aria-label="Navigasi bawah"><a href="/" style="color:'+col('home')+'">'+SVG(IC.home)+'<span class="t">Home</span></a>'+
  '<a href="berita.html" style="color:'+col('berita')+'">'+SVG(IC.news)+'<span class="t">Berita</span></a>'+
  '<a href="spmb.html" aria-label="SPMB" style="color:'+(act==='spmb'?'#0B6FB8':'#12202E')+'"><span class="cap">'+SVG(IC.cap,26,2.2)+'</span><span class="t">SPMB</span></a>'+
  '<button type="button" data-a="more" aria-label="Menu lainnya" aria-expanded="'+st.more+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span class="t">More</span></button></nav>'+
@@ -72,7 +72,7 @@ function dock(){
   (st.ans>=0&&Q[st.ans]?'<div class="ans"><b>'+esc(Q[st.ans].q)+'</b><p>'+esc(Q[st.ans].a)+'</p><a href="spmb.html" style="display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none">Buka halaman SPMB →</a></div>':'')+'</section>'}
  if(st.more)h+='<button type="button" class="ovl" data-a="close" aria-label="Tutup menu"></button><aside class="drawer" aria-label="Menu"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px"><h2 style="margin:0;font-size:20px;font-weight:800;color:#073B66">Menu</h2><button type="button" class="xbtn" data-a="close" aria-label="Tutup menu">'+SVG(IC.x,20,2.4)+'</button></div>'+
   '<a class="promo" href="spmb.html" style="padding:16px 18px;margin-bottom:12px;border-radius:14px"><span style="display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">Telah Dibuka</span><span style="display:block;font-size:20px;font-weight:800">'+esc(K.spmbJudul)+'</span><span style="display:block;font-size:14px">'+esc(K.spmbMenu)+'</span></a>'+
-  '<div class="ql">'+ql(QL.concat([['Kontak','index.html#kontak']]))+'</div><h3 style="margin:20px 0 4px;font-size:16px;font-weight:800;color:#073B66">Hubungi Panitia</h3><p style="margin:0 0 8px;font-size:13px;color:#4A5B6B">'+esc(K.jam)+'</p>'+
+  '<div class="ql">'+ql(QL.concat([['Kontak','/#kontak']]))+'</div><h3 style="margin:20px 0 4px;font-size:16px;font-weight:800;color:#073B66">Hubungi Panitia</h3><p style="margin:0 0 8px;font-size:13px;color:#4A5B6B">'+esc(K.jam)+'</p>'+
   (K.panitia||[]).filter(function(p){return p.jenjang==='rqa'||p.jenjang==='tqa'}).map(function(p){return '<a class="wa" href="'+wa(p)+'">'+esc(p.label)+' · '+esc(p.nama)+'</a>'}).join('')+'</aside>';
  box.innerHTML=h+'<div class="dock-spacer"></div>'}
 box.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');
