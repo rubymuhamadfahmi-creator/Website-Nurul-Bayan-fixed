@@ -40,7 +40,7 @@ function card(a,base,sm){
  if(safeUrl(a.pdf))cv.appendChild(el('span','bdg','PDF'));c.appendChild(cv);
  var b=el('div','bd');if(a.kategori)b.appendChild(el('p','ct',a.kategori));b.appendChild(el('h3',null,a.judul));
  var ex=excerpt(a);if(ex&&!sm)b.appendChild(el('p','ex',ex));
- var m=[fmtDate(a.tanggal),minutes(a)&&base==='artikel.html'?minutes(a)+' menit baca':''].filter(Boolean).join(' · ');if(m)b.appendChild(el('p','dt',m));
+ var m=[fmtDate(a.tanggal),minutes(a)&&base==='/artikel'?minutes(a)+' menit baca':''].filter(Boolean).join(' · ');if(m)b.appendChild(el('p','dt',m));
  c.appendChild(b);return c}
 function phCard(cat,sm){var c=el('article','nc'+(sm?' sm':''));c.appendChild(el('div','cv','[Foto berita]'));var b=el('div','bd');b.appendChild(el('p','ct',cat));b.appendChild(el('h3',null,'[Judul berita]'));
  if(!sm)b.appendChild(el('p','ex','[Ringkasan berita dalam satu atau dua kalimat]'));b.appendChild(el('p','dt','[Tanggal]'));c.appendChild(b);return c}
@@ -57,7 +57,7 @@ function reader(a,base){
  var root=$('rd');root.hidden=false;root.textContent='';meta(a.judul,excerpt(a));
  var art=el('article','rd'),url=location.origin+location.pathname+'?id='+encodeURIComponent(a.id);
  if(a.kategori)art.appendChild(el('p','kt',a.kategori));art.appendChild(el('h2','t',a.judul));
- var mt=el('div','meta');[a.penulis?'Oleh '+a.penulis:'',fmtDate(a.tanggal),base==='artikel.html'&&minutes(a)?minutes(a)+' menit baca':''].forEach(function(t){if(t)mt.appendChild(el('span',null,t))});art.appendChild(mt);
+ var mt=el('div','meta');[a.penulis?'Oleh '+a.penulis:'',fmtDate(a.tanggal),base==='/artikel'&&minutes(a)?minutes(a)+' menit baca':''].forEach(function(t){if(t)mt.appendChild(el('span',null,t))});art.appendChild(mt);
  var g=safeUrl(a.gambar);if(g){var f=el('figure'),im=el('img');im.src=g;im.alt='';im.onerror=function(){this.src=PH;};f.appendChild(im);art.appendChild(f)}
  var body=el('div','art-text');
  if(a.isi){var bar=el('div','bar'),SZ=[.98,1.05,1.12,1.25,1.4],s=2;
@@ -71,26 +71,26 @@ function reader(a,base){
  var cp=el('button','btn','Salin tautan');cp.type='button';cp.onclick=function(){function ok(){cp.textContent='Tautan tersalin ✓';setTimeout(function(){cp.textContent='Salin tautan'},1800)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,function(){});else{var t=el('textarea');t.value=url;d.body.appendChild(t);t.select();try{d.execCommand('copy');ok()}catch(e){}d.body.removeChild(t)}};
  ac2.appendChild(w);ac2.appendChild(cp);sh.appendChild(ac2);art.appendChild(sh);
- var bk=el('a','back','← Semua '+(base==='artikel.html'?'artikel':'berita'));bk.href=base;art.appendChild(bk);root.appendChild(art);scrollTo(0,0)}
+ var bk=el('a','back','← Semua '+(base==='/artikel'?'artikel':'berita'));bk.href=base;art.appendChild(bk);root.appendChild(art);scrollTo(0,0)}
 function qid(){try{return new URLSearchParams(location.search).get('id')}catch(e){return null}}
 
 /* BERITA */
 function pageBerita(){
  var cats=['Semua'].concat(K.kategoriBerita||[]);BER.forEach(function(a){if(a.kategori&&cats.indexOf(a.kategori)<0)cats.push(a.kategori)});
- var id=qid(),hit=id&&BER.filter(function(a){return a.id===slug(id)})[0];if(hit)return reader(hit,'berita.html');
+ var id=qid(),hit=id&&BER.filter(function(a){return a.id===slug(id)})[0];if(hit)return reader(hit,'/berita');
  var cur='Semua',ch=$('chips'),gr=$('grid');
  var all=BER.length?BER:['Prestasi','Kegiatan Sekolah','Akademik','Info Pendidikan','Profil Lembaga','Prestasi','Kegiatan Sekolah','Akademik'].map(function(c){return {ph:1,kategori:c}});
  function paint(){chips(ch,cats,cur,function(c){return c==='Semua'?all.length:all.filter(function(x){return x.kategori===c}).length},function(c){cur=c;paint()});
-  gr.textContent='';all.filter(function(x){return cur==='Semua'||x.kategori===cur}).forEach(function(a){gr.appendChild(a.ph?phCard(a.kategori):card(a,'berita.html'))})}
+  gr.textContent='';all.filter(function(x){return cur==='Semua'||x.kategori===cur}).forEach(function(a){gr.appendChild(a.ph?phCard(a.kategori):card(a,'/berita'))})}
  paint()}
 /* ARTIKEL */
 function pageArtikel(){
- var id=qid(),hit=id&&ART.filter(function(a){return a.id===slug(id)})[0];if(hit)return reader(hit,'artikel.html');
+ var id=qid(),hit=id&&ART.filter(function(a){return a.id===slug(id)})[0];if(hit)return reader(hit,'/artikel');
  var cats=['Semua'];ART.forEach(function(a){if(a.kategori&&cats.indexOf(a.kategori)<0)cats.push(a.kategori)});
  var cur='Semua',ch=$('chips'),gr=$('grid'),q=$('q'),em=$('empty');
  if(!ART.length){$('tools').hidden=true;em.hidden=false;return}
  function paint(){var s=(q.value||'').toLowerCase().trim();if(cats.length>2)chips(ch,cats,cur,null,function(c){cur=c;paint()});else ch.hidden=true;gr.textContent='';var n=0;
-  ART.forEach(function(a){if(cur!=='Semua'&&a.kategori!==cur)return;if(s&&(a.judul+' '+(a.kategori||'')+' '+(a.penulis||'')+' '+excerpt(a)+' '+plain(a.isi)).toLowerCase().indexOf(s)<0)return;gr.appendChild(card(a,'artikel.html'));n++});em.hidden=n>0;if(!n)em.textContent='Artikel tidak ditemukan. Coba kata kunci atau kategori lain.'}
+  ART.forEach(function(a){if(cur!=='Semua'&&a.kategori!==cur)return;if(s&&(a.judul+' '+(a.kategori||'')+' '+(a.penulis||'')+' '+excerpt(a)+' '+plain(a.isi)).toLowerCase().indexOf(s)<0)return;gr.appendChild(card(a,'/artikel'));n++});em.hidden=n>0;if(!n)em.textContent='Artikel tidak ditemukan. Coba kata kunci atau kategori lain.'}
  q.addEventListener('input',paint);paint()}
 /* GALERI */
 function pageGaleri(){
@@ -128,8 +128,8 @@ function pageGaleri(){
  paint()}
 /* BERANDA */
 function pageBeranda(){
- var hb=$('home-berita');(BER.length?BER.slice(0,3).map(function(a){return card(a,'berita.html',1)}):['Kegiatan','Prestasi','Info Pendidikan'].map(function(c){return phCard(c,1)})).forEach(function(c){hb.appendChild(c)});
- var ha=$('home-artikel');if(ART.length){$('artikel').hidden=false;ART.slice(0,3).forEach(function(a){ha.appendChild(card(a,'artikel.html',1))})}
+ var hb=$('home-berita');(BER.length?BER.slice(0,3).map(function(a){return card(a,'/berita',1)}):['Kegiatan','Prestasi','Info Pendidikan'].map(function(c){return phCard(c,1)})).forEach(function(c){hb.appendChild(c)});
+ var ha=$('home-artikel');if(ART.length){$('artikel').hidden=false;ART.slice(0,3).forEach(function(a){ha.appendChild(card(a,'/artikel',1))})}
  var hg=$('home-galeri'),ph=GAL.filter(function(g){return g.foto&&safeUrl(g.foto)}).slice(0,4);
  if(ph.length)ph.forEach(function(g){var i=el('img','hf');i.src=g.foto;i.alt=g.caption||('Foto '+g.kat);i.loading='lazy';i.onerror=function(){this.src=PH;};hg.appendChild(i)});else for(var n=0;n<4;n++)hg.appendChild(el('div','ph','[Foto kegiatan]'))}
 /* SPMB */
