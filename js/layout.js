@@ -88,7 +88,7 @@ box.addEventListener('pointerdown',function(e){var t=e.target.closest('.dock-nav
  t.appendChild(s);setTimeout(function(){s.remove()},600)});
 
 /* salam pembuka (khusus beranda) */
-if(P==='beranda'){
+if(P==='false'){
  var entered=false;try{entered=sessionStorage.getItem('nb_salam')==='1'}catch(e){}
  var sal=d.createElement('div');d.body.appendChild(sal);
  function play(){try{var a=new Audio('audio/salam.mp4'),p=a.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
