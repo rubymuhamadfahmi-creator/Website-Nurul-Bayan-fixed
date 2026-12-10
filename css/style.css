@@ -248,122 +248,97 @@ a[style*="border-radius:14px"][style*="background:#073B66"]{background-image:var
 @media print{.tabbtn{box-shadow:none!important;background-image:none!important}}
 
 
-/* ===== Nurul Bayan | subtle Islamic geometric refinement ===== */
-:root {
-  --nb-navy: #073b66;
-  --nb-blue: #0b6fb8;
-  --nb-gold: #e5b84f;
-  --nb-ink: #122b46;
-  --nb-line: #e2ebf3;
-}
-
-/* Latar konten: pola geometris halus, bukan ilustrasi/siluet */
-body[data-page="beranda"] {
-  background-color: #f8fbfe;
+/* ===== Beranda Nurul Bayan: pola geometris Islami yang halus ===== */
+body[data-page="beranda"]{
+  background-color:#f8fafc;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%230b6fb8' stroke-width='.8' opacity='.12'%3E%3Cpath d='M90 8 105 35 135 45 145 75 172 90 145 105 135 135 105 145 90 172 75 145 45 135 35 105 8 90 35 75 45 45 75 35Z'/%3E%3Cpath d='M90 30 102 51 126 54 117 78 138 90 117 102 126 126 102 117 90 138 78 117 54 126 63 102 42 90 63 78 54 54 78 63Z'/%3E%3Cpath d='M0 0 24 24 0 48M180 0 156 24 180 48M0 180 24 156 0 132M180 180 156 156 180 132Z'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(180deg, #fbfdff 0%, #f4f8fc 100%);
-  background-size: 180px 180px, 100% 100%;
-  background-attachment: fixed;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cg fill='none' stroke='%230b6fb8' stroke-width='.75' opacity='.22'%3E%3Cpath d='M72 8 84 28 108 36 116 60 136 72 116 84 108 108 84 116 72 136 60 116 36 108 28 84 8 72 28 60 36 36 60 28Z'/%3E%3Cpath d='M72 24 82 42 102 52 92 72 102 92 82 102 72 120 62 102 42 92 52 72 42 52 62 42Z'/%3E%3Cpath d='M0 0 24 24 0 48M144 0 120 24 144 48M0 144 24 120 0 96M144 144 120 120 144 96'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg,#fbfdff 0%,#f5f9fd 100%);
+  background-size:144px 144px,100% 100%;
+  background-attachment:fixed;
 }
-
-/* Hero: navy bersih dengan pola arabesque samar di sisi */
-.home-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-color: var(--nb-navy) !important;
+.home-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
   background-image:
-    linear-gradient(112deg, rgba(3, 39, 68, .98) 0%, rgba(7, 59, 102, .97) 58%, rgba(8, 75, 121, .96) 100%) !important;
+    radial-gradient(ellipse at 80% 0%,rgba(42,145,204,.22),transparent 38%),
+    linear-gradient(120deg,rgba(4,39,68,.18),transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23d6b66a' stroke-width='1' opacity='.36'%3E%3Cpath d='M90 8 105 35 135 45 145 75 172 90 145 105 135 135 105 145 90 172 75 145 45 135 35 105 8 90 35 75 45 45 75 35Z'/%3E%3Cpath d='M90 32 101 51 122 58 115 79 135 90 115 101 122 122 101 115 90 135 79 115 58 122 65 101 45 90 65 79 58 58 79 65Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:auto,auto,180px 180px;
+  background-position:center,center,center;
 }
-.home-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  opacity: .095;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cg fill='none' stroke='%23e8c879' stroke-width='1.1'%3E%3Cpath d='M95 7 112 37 145 45 153 78 183 95 153 112 145 145 112 153 95 183 78 153 45 145 37 112 7 95 37 78 45 45 78 37Z'/%3E%3Cpath d='M95 30 108 53 134 56 125 82 148 95 125 108 134 134 108 125 95 148 82 125 56 134 65 108 42 95 65 82 56 56 82 65Z'/%3E%3Ccircle cx='95' cy='95' r='18'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 190px 190px;
-  background-position: right top;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 75%);
+.home-hero:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23a9d9f1' stroke-width='1' opacity='.42'%3E%3Cpath d='M90 8 105 35 135 45 145 75 172 90 145 105 135 135 105 145 90 172 75 145 45 135 35 105 8 90 35 75 45 45 75 35Z'/%3E%3Cpath d='M90 32 101 51 122 58 115 79 135 90 115 101 122 122 101 115 90 135 79 115 58 122 65 101 45 90 65 79 58 58 79 65Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:180px 180px;
+  opacity:.15;
+  mask-image:linear-gradient(90deg,#000 0%,transparent 38%,transparent 62%,#000 100%);
 }
-.home-hero > div {
-  position: relative;
-  z-index: 1;
+.home-hero>div{
+  position:relative;
+  z-index:1;
 }
-.home-hero h1 {
-  letter-spacing: -.035em;
-  text-wrap: balance;
+.home-hero h1{letter-spacing:-.035em;text-wrap:balance}
+.home-hero img{filter:drop-shadow(0 12px 22px rgba(0,20,40,.16))}
+.home-hero a{transition:transform .2s ease,box-shadow .2s ease}
+.home-hero a:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,24,48,.18)}
+.home-layout{
+  position:relative;
+  isolation:isolate;
+  background:rgba(248,250,252,.68);
 }
-.home-hero img {
-  filter: drop-shadow(0 10px 20px rgba(0, 18, 38, .18));
+.home-layout>main{gap:26px!important}
+.home-layout main>section{
+  border-radius:18px!important;
+  box-shadow:0 10px 28px rgba(7,59,102,.075),0 1px 3px rgba(7,59,102,.045);
+  transition:box-shadow .22s ease,border-color .22s ease;
 }
-.home-hero a {
-  transition: transform .2s ease, box-shadow .2s ease;
+.home-layout main>section:not(#spmb):hover{
+  box-shadow:0 14px 32px rgba(7,59,102,.105),0 2px 5px rgba(7,59,102,.04);
 }
-.home-hero a:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 18, 38, .18);
+#spmb{
+  background-image:
+    radial-gradient(circle at 94% 0%,rgba(87,170,218,.18),transparent 30%),
+    linear-gradient(145deg,#073b66 0%,#062f52 100%)!important;
+  box-shadow:0 14px 30px rgba(7,59,102,.15)!important;
 }
-
-/* Area utama tetap mempertahankan susunan kolom dan urutan konten */
-.home-layout {
-  position: relative;
-  background: rgba(248, 251, 254, .72);
+#spmb>div>a{
+  border:1px solid #e7eef5;
+  box-shadow:0 4px 12px rgba(4,31,55,.06);
+  transition:transform .2s ease,box-shadow .2s ease;
 }
-.home-layout > main { gap: 26px !important; }
-.home-layout main > section {
-  border-radius: 17px !important;
-  border-color: var(--nb-line) !important;
-  box-shadow: 0 7px 22px rgba(7, 59, 102, .065), 0 1px 3px rgba(7, 59, 102, .035);
-  transition: box-shadow .22s ease, border-color .22s ease;
-}
-.home-layout main > section:not(#spmb):hover {
-  box-shadow: 0 12px 28px rgba(7, 59, 102, .09), 0 2px 5px rgba(7, 59, 102, .035);
-}
-#spmb {
-  background-image: linear-gradient(145deg, #073b66 0%, #062f52 100%) !important;
-  box-shadow: 0 12px 28px rgba(7, 59, 102, .14) !important;
-}
-#spmb > div > a {
-  border: 1px solid #e7eef5;
-  box-shadow: 0 3px 10px rgba(4, 31, 55, .045);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-#spmb > div > a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 9px 18px rgba(4, 31, 55, .10);
-}
+#spmb>div>a:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(4,31,55,.12)}
 #tentang [style*="background:#EAF5FD"],
-#visi [style*="background:#EAF5FD"] {
-  background: linear-gradient(145deg, #eff7fc, #fbfdff) !important;
-  border: 1px solid #e3edf5;
+#visi [style*="background:#EAF5FD"]{
+  background:linear-gradient(145deg,#edf6fc,#f9fcff)!important;
+  border:1px solid #e1edf6;
 }
-#jenjang article {
-  background: linear-gradient(155deg, #fff 0%, #fbfdff 100%);
-  box-shadow: 0 5px 16px rgba(7, 59, 102, .05);
-  transition: transform .2s ease, box-shadow .2s ease;
+#jenjang article{
+  background:linear-gradient(155deg,#fff 0%,#fbfdff 100%);
+  box-shadow:0 6px 18px rgba(7,59,102,.055);
+  transition:transform .22s ease,box-shadow .22s ease;
 }
-#jenjang article:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(7, 59, 102, .085);
+#jenjang article:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(7,59,102,.10)}
+#visi>div[style*="background:#0B6FB8"]{
+  background:linear-gradient(120deg,#0b6fb8,#073b66)!important;
 }
-#visi > div[style*="background:#0B6FB8"] {
-  background: linear-gradient(120deg, #0b6fb8, #073b66) !important;
+@media(max-width:700px){
+  .home-hero>div{padding:44px 20px!important;gap:24px!important}
+  .home-hero h1{font-size:clamp(34px,9vw,46px)!important}
+  .home-hero>div>div:last-child img{max-width:220px!important}
+  .home-layout{padding:28px 16px 56px!important;gap:22px!important}
+  .home-layout main>section{padding:22px!important;border-radius:16px!important}
 }
-
-@media (max-width: 700px) {
-  .home-hero > div { padding: 44px 20px !important; gap: 24px !important; }
-  .home-hero h1 { font-size: clamp(34px, 9vw, 46px) !important; }
-  .home-hero > div > div:last-child img { max-width: 220px !important; }
-  .home-layout { padding: 28px 16px 56px !important; gap: 22px !important; }
-  .home-layout main > section { padding: 22px !important; border-radius: 15px !important; }
+@media(prefers-reduced-motion:reduce){
+  .home-hero a,.home-layout main>section,#spmb>div>a,#jenjang article{transition:none}
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-hero a, .home-layout main > section, #spmb > div > a, #jenjang article { transition: none; }
-}
-@media print {
-  body[data-page="beranda"] { background: #fff !important; background-image: none !important; }
-  .home-hero::before { display: none; }
+@media print{
+  body[data-page="beranda"]{background:#fff!important;background-image:none!important}
+  .home-hero:before{display:none}
 }
